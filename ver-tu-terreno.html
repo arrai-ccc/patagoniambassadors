@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ver tu terreno — vuelo 3D · Parques la Patagonia</title><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet"><link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<title>Ver tu terreno — vuelo 3D · Parques la Patagonia</title><link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet"><link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <style>
  :root{--green-deep:#0F4A5E;--green-mid:#3E6B4F;--green-pale:#7AAFC2;--bright:#5FA544;}
- *{box-sizing:border-box;margin:0;padding:0;} html,body{height:100%;font-family:'Inter Tight',system-ui,sans-serif;background:#08222b;overflow:hidden;}
+ *{box-sizing:border-box;margin:0;padding:0;} html,body{height:100%;font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;background:#08222b;overflow:hidden;}
  #map{position:absolute;inset:0;} #map canvas{cursor:grab;} #map.grabbing canvas{cursor:grabbing;}
- .badge{position:absolute;top:20px;left:24px;z-index:10;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:14px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);}
- .badge small{display:block;font-family:'Inter Tight';font-weight:400;font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-top:2px;}
+ .badge{position:absolute;top:20px;left:24px;z-index:10;font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;font-weight:600;font-size:14px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);}
+ .badge small{display:block;font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;font-weight:400;font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-top:2px;}
  .now{position:absolute;top:20px;right:24px;z-index:10;text-align:right;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);}
- .now .t{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:20px;} .now .a{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green-pale);}
+ .now .t{font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;font-weight:700;font-size:20px;} .now .a{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green-pale);}
  .console{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:10;background:rgba(20,32,28,0.9);backdrop-filter:blur(14px);border:1px solid rgba(212,230,218,.18);border-radius:999px;padding:10px 16px;color:#fff;display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:center;}
  .rlabel{font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--green-pale);}
  .chip{background:transparent;border:1px solid rgba(212,230,218,.3);color:rgba(255,255,255,.85);font-family:inherit;font-size:12px;font-weight:500;padding:6px 13px;border-radius:999px;cursor:pointer;transition:all .15s;}
@@ -16,7 +16,7 @@
  .navbtn{background:transparent;border:1px solid rgba(212,230,218,.5);color:#fff;font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;padding:7px 15px;border-radius:999px;cursor:pointer;transition:all .15s;white-space:nowrap;}
  .navbtn:hover{border-color:#fff;} .navbtn.on{background:var(--green-pale);color:var(--green-deep);border-color:var(--green-pale);}
  .tsign{position:relative;display:inline-block;width:max-content;max-width:240px;pointer-events:none;background:rgba(12,24,18,0.20);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid rgba(52,210,122,0.95);border-radius:8px;padding:6px 14px;color:#fff;text-align:center;white-space:nowrap;text-shadow:0 1px 5px rgba(0,0,0,0.85);}
- .tsign .ts-name{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:14px;line-height:1;}
+ .tsign .ts-name{font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;font-weight:700;font-size:14px;line-height:1;}
  .tsign .ts-sub{font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--bright);margin-top:3px;text-shadow:0 1px 4px rgba(0,0,0,0.9);}
  .tsign::after{content:'';position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid rgba(52,210,122,0.95);}
 </style></head><body>
@@ -95,4 +95,4 @@
  function buildChips(){var lc=document.getElementById('lotChips');lc.innerHTML='';
   LOTS.forEach(function(o,i){var b=document.createElement('button');b.className='chip'+(i===curLot?' on':'');b.innerHTML='Terreno '+o.n+(o.s!=null?'<span class="sc">'+o.s+'</span>':'');b.onclick=function(){flyTo(i);};lc.appendChild(b);});}
  document.getElementById('navBtn').onclick=function(){ if(flying){setFlying(false);} else {t=0;setFlying(true);applyCam();} };
-</script><div id="pxnav" style="position:fixed;bottom:16px;right:16px;z-index:9999;display:flex;gap:8px;align-items:center;font-family:'Inter Tight',system-ui,sans-serif;"><a href="index.html" style="display:inline-flex;align-items:center;gap:6px;background:rgba(15,74,94,0.92);color:#fff;font-size:12px;font-weight:600;letter-spacing:.03em;padding:9px 15px;border-radius:999px;text-decoration:none;border:1px solid rgba(122,175,194,.4);">← Parques la Patagonia</a><a href="index.html#contacto" style="display:inline-flex;align-items:center;gap:6px;background:#3E6B4F;color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:999px;text-decoration:none;">Conversemos →</a></div></body></html>
+</script><div id="pxnav" style="position:fixed;bottom:16px;right:16px;z-index:9999;display:flex;gap:8px;align-items:center;font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;"><a href="index.html" style="display:inline-flex;align-items:center;gap:6px;background:rgba(15,74,94,0.92);color:#fff;font-size:12px;font-weight:600;letter-spacing:.03em;padding:9px 15px;border-radius:999px;text-decoration:none;border:1px solid rgba(122,175,194,.4);">← Parques la Patagonia</a><a href="index.html#contacto" style="display:inline-flex;align-items:center;gap:6px;background:#3E6B4F;color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:999px;text-decoration:none;">Conversemos →</a></div></body></html>

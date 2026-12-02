@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Intro · El globo → Sierra del Avellano — Parques la Patagonia</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 <style>
   :root{--green-deep:#0F4A5E;--amber:#5FA544;}
   *{box-sizing:border-box;margin:0;padding:0;}
   html,body{height:100%;}
-  body{font-family:'Inter Tight',system-ui,sans-serif;background:#cdbf9f;overflow:hidden;}
+  body{font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;background:#cdbf9f;overflow:hidden;}
   .stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#e3d8bd;}
   /* paper grain over everything */
   .stage::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;z-index:4;
@@ -25,7 +25,7 @@
   .place .pin::after{content:'';position:absolute;left:50%;top:50%;width:15px;height:15px;border-radius:50%;
     border:2px solid var(--amber);transform:translate(-50%,-50%);animation:pp 2.4s ease-out infinite;}
   @keyframes pp{0%{width:15px;height:15px;opacity:.9}100%{width:60px;height:60px;opacity:0}}
-  .place .n{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(26px,4.4vw,50px);color:#23362a;
+  .place .n{font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;font-weight:600;font-size:clamp(26px,4.4vw,50px);color:#23362a;
     text-shadow:0 1px 2px rgba(255,250,238,.7);letter-spacing:.005em;}
   .place .s{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#5d6b54;margin-top:13px;}
   .eyebrow{position:absolute;top:34px;left:50%;transform:translateX(-50%);z-index:5;
@@ -33,13 +33,13 @@
     opacity:0;transition:opacity 1s ease;}
   .eyebrow.show{opacity:1;}
   .replay{position:absolute;bottom:26px;right:26px;z-index:6;display:inline-flex;align-items:center;gap:8px;
-    background:rgba(27,58,45,.85);color:#fff;border:none;font-family:'Inter Tight';font-size:11px;font-weight:600;
+    background:rgba(27,58,45,.85);color:#fff;border:none;font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;font-size:11px;font-weight:600;
     letter-spacing:.08em;text-transform:uppercase;padding:10px 18px;border-radius:999px;cursor:pointer;
     opacity:0;transition:opacity .6s ease;}
   .replay.show{opacity:1;}
   .replay:hover{background:var(--green-deep);}
   .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:7;
-    font-family:'Fraunces',Georgia,serif;font-style:italic;color:#6a6048;font-size:18px;}
+    font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;font-style:italic;color:#6a6048;font-size:18px;}
 </style>
 </head>
 <body>
@@ -146,7 +146,7 @@
     for(let i=0;i<8;i++){const a=i*Math.PI/4, lr=(i%2?R*0.5:R*0.92);
       ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(Math.cos(a)*lr,Math.sin(a)*lr); ctx.globalAlpha=alpha*(i%2?0.35:0.7); ctx.stroke();}
     ctx.globalAlpha=alpha; ctx.beginPath(); ctx.moveTo(0,-R*0.92); ctx.lineTo(-R*0.1,-R*0.5); ctx.lineTo(R*0.1,-R*0.5); ctx.closePath(); ctx.fill();
-    ctx.font="600 "+(R*0.34)+"px 'Fraunces',Georgia,serif"; ctx.textAlign='center'; ctx.fillText('N',0,-R*1.06);
+    ctx.font="600 "+(R*0.34)+"px 'Host Grotesk',system-ui,-apple-system,sans-serif"; ctx.textAlign='center'; ctx.fillText('N',0,-R*1.06);
     ctx.restore();
   }
 
@@ -174,7 +174,7 @@
       if(pk.back) ctx.globalAlpha=a0*0.7; drawPeak(s[0],s[1],pk.h*U,pk.seed,pk.back); ctx.globalAlpha=a0;});
     // lake label
     ctx.globalAlpha=alpha*clamp((scale/endScale-0.7)/0.3,0,1);
-    ctx.fillStyle='#3c5a4e'; ctx.font="italic 600 "+(U*0.105)+"px 'Fraunces',Georgia,serif"; ctx.textAlign='center';
+    ctx.fillStyle='#3c5a4e'; ctx.font="italic 600 "+(U*0.105)+"px 'Host Grotesk',system-ui,-apple-system,sans-serif"; ctx.textAlign='center';
     ctx.fillText('Lago General Carrera', lc[0], lc[1]);
     ctx.restore();
   }
@@ -237,5 +237,5 @@
     .catch(err=>{loading.textContent="No se pudo cargar el atlas (sin conexión)."; console.error(err);});
 })();
 </script>
-<a href="index.html" style="position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:9999;font-family:'Inter Tight',system-ui,sans-serif;background:#3E6B4F;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:12px 26px;border-radius:999px;text-decoration:none;">Entrar al sitio →</a></body>
+<a href="index.html" style="position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:9999;font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;background:#3E6B4F;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:12px 26px;border-radius:999px;text-decoration:none;">Entrar al sitio →</a></body>
 </html>

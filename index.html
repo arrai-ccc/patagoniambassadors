@@ -104,10 +104,10 @@ body.claro .barra{color:var(--tinta)}
 
 /* ───────── el instrumento: hora, lugar y superficie ───────── */
 #hud{position:fixed;left:var(--margen);bottom:22px;z-index:20;pointer-events:none;max-width:min(520px,62vw);transition:opacity .35s}
-#hud .hora{font-size:clamp(26px,2.6vw,40px);font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
-#hud .sup{display:none;position:absolute;right:0;top:4px;font-size:13px;font-weight:600}
+#hud .hora{display:none}
+#hud .sup{display:none;position:absolute;right:0;top:0;font-size:13px;font-weight:600}
 #hud{min-width:0}
-#hud .datos{font-size:12.5px;line-height:1.4;margin-top:8px;font-variant-numeric:tabular-nums;opacity:.9}
+#hud .datos{font-size:12.5px;line-height:1.4;margin-top:0;font-variant-numeric:tabular-nums;opacity:.9}
 #hud .lugar{font-size:12.5px;line-height:1.4;opacity:.72}
 #altimetro{position:fixed;right:calc(var(--margen) - 6px);top:22vh;height:56vh;width:12px;z-index:20;pointer-events:none;transition:opacity .35s,color .35s}
 #altimetro .regla{position:absolute;inset:0;
@@ -278,6 +278,7 @@ footer nav a{text-decoration:none;border-bottom:1px solid currentColor;align-sel
   #hud{bottom:16px;right:var(--margen);max-width:none}
   #hud .hora{font-size:24px}
   #hud .sup{display:inline}
+  #hud .datos,#hud .lugar{padding-right:84px}
   .solo-movil{display:block}
   .capa.camino .velo.abajo{background:linear-gradient(to top,rgba(6,32,42,.85) 0%,rgba(6,32,42,.45) 45%,rgba(6,32,42,.1) 70%)}
   #altimetro .lectura{display:none}
@@ -413,7 +414,7 @@ footer nav a{text-decoration:none;border-bottom:1px solid currentColor;align-sel
   </figure>
 
   <figure class="capa plano" data-tramo="terrenos" data-entra="plano"
-    data-hora="147,94 ha" data-dia="Plano real del predio Terrazas del Lago" data-coord="Terrenos, camino de acceso, servidumbres y los puntos del vuelo" data-lugar="" data-ha="147,94 ha" data-que="el predio">
+    data-hora="" data-dia="Plano real del predio Terrazas del Lago" data-coord="Terrenos, camino de acceso, servidumbres y los puntos del vuelo" data-lugar="" data-ha="147,94 ha" data-que="el predio">
     <div class="fondo"></div>
     <div class="desde" id="desde" role="img" aria-label=""></div>
     <div class="lamina" id="lamina" aria-label="Plano del predio Terrazas del Lago"></div>
@@ -423,15 +424,11 @@ footer nav a{text-decoration:none;border-bottom:1px solid currentColor;align-sel
   <figure class="capa camino" data-tramo="camino" data-entra="ventana-fija" data-ha="6 días" data-que="El Camino del Embajador">
     <div class="fondo"></div>
     <div class="marco">
-      <video muted playsinline loop preload="none" poster="assets/inicio/img/laguna.jpg" data-src="assets/inicio/video/laguna.mp4"
-        data-hora="14:45" data-dia="17 nov 2026" data-coord="video, 10 s" data-lugar="Laguna glaciar en el recorrido del Camino, valle del Río Müller"></video>
-      <video muted playsinline loop preload="none" poster="assets/inicio/img/cruce.jpg" data-src="assets/inicio/video/cruce.mp4"
-        data-hora="17:34" data-dia="14 nov 2026" data-coord="video, 10 s" data-lugar="El río que se cruza en el Camino, valle del Río Müller"></video>
-      <video muted playsinline loop preload="none" poster="assets/inicio/img/caballo.jpg" data-src="assets/inicio/video/caballo.mp4"
-        data-hora="13:32" data-dia="19 nov 2026" data-coord="video, 10 s" data-lugar="Caballo en el bosque de lenga, valle del Río Müller"></video>
+      <video muted playsinline loop preload="none" poster="assets/inicio/img/camino-portada.jpg" data-src="assets/inicio/video/camino-ancho.mp4" data-src-movil="assets/inicio/video/camino-alto.mp4"
+        data-hora="" data-dia="" data-coord="" data-lugar="Valle del Río Müller. Planos del rodaje en el valle, editado en septiembre de 2024"></video>
     </div>
     <div class="velo abajo"></div><div class="velo arriba solo-movil"></div>
-    <figcaption class="oculto">Tres videos del reconocimiento del Camino, valle del Río Müller, noviembre de 2026: la laguna glaciar (17 nov, 14:45), el río que se cruza (14 nov, 17:34) y el caballo en el bosque de lenga (19 nov, 13:32).</figcaption>
+    <figcaption class="oculto">Video del valle del Río Müller, con los planos del rodaje en el valle (editado en septiembre de 2024), el mismo de la portada de El Camino del Embajador.</figcaption>
   </figure>
 
   <figure class="capa" data-tramo="contacto" data-entra="ventana" data-zoom="1 1.18" data-foco="38% 60%"
@@ -621,7 +618,6 @@ footer nav a{text-decoration:none;border-bottom:1px solid currentColor;align-sel
       <div class="hueco"></div>
       <div class="der">
         <p class="cuerpo">Antes de decidir, ven a conocerlo. Es un viaje de seis días por el territorio para conocer la tierra antes de comprometerte con ella. Las primeras salidas son en enero de 2027.</p>
-        <p class="cuerpo">Los tres videos son del reconocimiento de la ruta, en noviembre de 2026.</p>
         <p class="enlaces"><a href="https://camino.patagoniambassadors.com" target="_blank" rel="noopener">Ver El Camino del Embajador ↗</a></p>
       </div>
     </div>
@@ -644,7 +640,7 @@ footer nav a{text-decoration:none;border-bottom:1px solid currentColor;align-sel
   <img src="assets/inicio/parques-logo.png" alt="Parques la Patagonia" width="520" height="244" loading="lazy">
   <div>
     <p>Parques la Patagonia · Región de Aysén, Chile. Red de parques privados de conservación protegidos por Derecho Real de Conservación.</p>
-    <p style="margin-top:12px;opacity:.8">Las fotos: vuelo de dron sobre Terrazas del Lago, 8 de diciembre de 2024; Glaciares del Río Müller, 6 de diciembre de 2024; valle del Avellano, marzo de 2025. Los videos: reconocimiento del Camino en el valle del Río Müller, noviembre de 2026. El refugio es un render. Los pies dicen la fecha, la hora y el lugar que guardó cada archivo.</p>
+    <p style="margin-top:12px;opacity:.8">Las fotos: vuelo de dron sobre Terrazas del Lago, 8 de diciembre de 2024; Glaciares del Río Müller, 6 de diciembre de 2024; valle del Avellano, marzo de 2025. El video del Camino: rodaje en el valle del Río Müller, editado en septiembre de 2024. El refugio es un render. Los pies dicen la fecha, la hora y el lugar que guardó cada archivo.</p>
   </div>
   <nav aria-label="Más">
     <a href="https://parqueslapatagonia.org/" target="_blank" rel="noopener">La Fundación ↗</a>
@@ -687,7 +683,7 @@ function medir() {
 
 function cargar(c) {
   if (c.cargada) return; c.cargada = true;
-  c.medios.forEach(m => { m.src = m.dataset.src; if (m.tagName === 'VIDEO') m.load(); });
+  c.medios.forEach(m => { m.src = (innerWidth < 760 && m.dataset.srcMovil) || m.dataset.src; if (m.tagName === 'VIDEO') m.load(); });
 }
 
 function ventana(c, e, t, fija) {
@@ -769,8 +765,8 @@ function pintar() {
   const clave = [d.hora, d.dia, d.coord, d.lugar, ha, que].join('|');
   if (clave !== ultimoHud) {
     ultimoHud = clave;
-    hHora.textContent = d.hora || '';
-    hDatos.textContent = [d.dia, d.coord].filter(Boolean).join(' · ');
+    hHora.textContent = '';
+    hDatos.textContent = [[d.dia, d.hora].filter(Boolean).join(', '), d.coord].filter(Boolean).join(' · ');
     hLugar.textContent = d.lugar || '';
     aHa.textContent = ha || ''; aQue.textContent = que || '';
     hSup.textContent = ha || '';
@@ -790,7 +786,7 @@ function pintar() {
   document.body.classList.toggle('sin-hud', sobre(opacos[0]) || claro || tapaPie);
 }
 
-// el Camino: una ventana vertical fija y tres planos que se cortan en seco
+// el Camino: una ventana vertical fija con el video de la portada de la web de reservas
 let videoCamino = 0;
 const hueco = document.querySelector('#camino .hueco');
 function camino(c, e, t) {
@@ -806,7 +802,7 @@ function camino(c, e, t) {
     const x0 = cx - W * crece / 2, x1 = vw - (cx + W * crece / 2);
     c.marco.style.clipPath = `inset(${top.toFixed(1)}px ${x1.toFixed(1)}px ${(vh - top - H * crece).toFixed(1)}px ${x0.toFixed(1)}px)`;
   }
-  const i = t < .34 ? 0 : t < .67 ? 1 : 2;
+  const n = c.medios.length, i = Math.min(n - 1, Math.floor(clamp(t, 0, .999) * n));
   if (i !== videoCamino || !c.medios[i].classList.contains('va')) {
     videoCamino = i;
     c.medios.forEach((v, k) => { v.classList.toggle('va', k === i); if (k !== i && !v.paused) v.pause(); });

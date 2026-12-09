@@ -1,839 +1,899 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parques la Patagonia — Become the ambassador of a territory protected forever</title>
-<meta name="description" content="Acquire a piece of land within a network of private conservation parks in Aysén, Chilean Patagonia, protected by the Real Right of Conservation. Those who enter become the guardians of a territory that will exist forever.">
-<meta property="og:title" content="Parques la Patagonia — Become the ambassador of a territory protected forever">
-<meta property="og:description" content="A network of private conservation parks in Chilean Patagonia. You acquire a piece of land and become the ambassador of a territory protected forever.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parques la Patagonia · Become the ambassador of a territory protected forever</title>
+<meta name="description" content="Plots within a network of private conservation parks in Aysén, Chilean Patagonia, on Lake General Carrera, protected by a Real Right of Conservation.">
+<link rel="canonical" href="https://patagoniambassadors.com/en/">
+<link rel="alternate" hreflang="es" href="https://patagoniambassadors.com/">
+<link rel="alternate" hreflang="en" href="https://patagoniambassadors.com/en/">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8F%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta property="og:url" content="https://patagoniambassadors.com/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Parques la Patagonia · Become the ambassador of a territory protected forever">
+<meta property="og:description" content="Plots within a network of private conservation parks in Aysén, Chilean Patagonia, on Lake General Carrera, protected by a Real Right of Conservation.">
+<meta property="og:image" content="https://patagoniambassadors.com/assets/inicio/img/vuelo-08.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../assets/inicio/img/vuelo-08.jpg">
 <style>
-  :root{
-    --abisal:#0F4A5E; --bosque:#3E6B4F; --helecho:#5FA544; --glaciar:#7AAFC2;
-    --blanco:#F7F6F2; --hueso:#EDE6D6; --piedra:#6F756B;
-    --ink:#123845; --ink-soft:#46534d; --rule:#D6DAD1; --rule-soft:#E4E0D4;
-    --fr:'Host Grotesk',system-ui,-apple-system,sans-serif;
-    --it:'Host Grotesk',system-ui,-apple-system,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;overflow-x:hidden;}
-  body{font-family:var(--it);font-size:16px;line-height:1.7;color:var(--ink);background:var(--blanco);-webkit-font-smoothing:antialiased;}
-  ::selection{background:var(--bosque);color:#fff;}
-  h1,h2,h3,h4{font-family:var(--fr);letter-spacing:-0.01em;color:var(--abisal);}
-  img{max-width:100%;display:block;}
-  a{color:inherit;}
+:root{
+  --papel:#F7F6F2; --hueso:#EDE6D6; --tinta:#0F4A5E; --bosque:#3E6B4F; --piedra:#6F756B; --helecho:#5FA544; --glaciar:#7AAFC2;
+  --noche:#06202a;            /* la tinta de la casa llevada a la noche */
+  --margen:clamp(16px,3.2vw,48px);
+  --fuente:'Host Grotesk', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noche);color:var(--papel);font-family:var(--fuente);font-size:17px;line-height:1.45;
+  font-feature-settings:"tnum" 0;overflow-x:hidden}
+a{color:inherit}
+img,video{display:block}
+.oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  /* nav */
-  .nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;transition:background .3s,backdrop-filter .3s,padding .3s;}
-  .nav.scrolled{background:rgba(247,246,242,0.96);backdrop-filter:blur(12px);padding:13px 40px;border-bottom:1px solid var(--rule-soft);}
-  .nav-logo img{height:42px;width:auto;display:block;transition:filter .3s;}
-  .nav:not(.scrolled) .nav-logo img{filter:brightness(0) invert(1) drop-shadow(0 1px 4px rgba(0,0,0,0.55));}
-  .nav-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:26px;align-items:center;}
-  .nav-links a{font-family:var(--it);font-size:12.5px;font-weight:500;letter-spacing:0.04em;color:rgba(255,255,255,0.88);text-decoration:none;transition:color .2s;}
-  .nav.scrolled .nav-links a{color:var(--ink-soft);}
-  .nav-links a:hover{color:var(--glaciar);}
-  .nav.scrolled .nav-links a:hover{color:var(--bosque);}
-  .nav-cta{padding:9px 20px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,0.5);color:#fff;text-decoration:none;transition:all .2s;}
-  .nav.scrolled .nav-cta{border-color:var(--bosque);color:var(--bosque);}
-  .nav-cta:hover{background:#fff;color:var(--abisal);}
-  .nav.scrolled .nav-cta:hover{background:var(--bosque);color:#fff;}
-  .nav-fund{display:inline-flex;align-items:center;gap:5px;font-family:var(--it);font-size:11.5px;font-weight:600;letter-spacing:0.04em;color:rgba(255,255,255,0.92);text-decoration:none;padding:8px 15px;border-radius:999px;border:1px solid rgba(122,175,194,0.55);transition:all .2s;white-space:nowrap;}
-  .nav.scrolled .nav-fund{color:var(--bosque);border-color:var(--bosque);}
-  .nav-fund:hover{background:var(--glaciar);color:var(--abisal);border-color:var(--glaciar);}
-  .nav.scrolled .nav-fund:hover{background:var(--bosque);color:#fff;border-color:var(--bosque);}
-  .nav-inv{display:inline-flex;align-items:center;gap:6px;font-family:var(--it);font-size:11.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--abisal);background:var(--glaciar);text-decoration:none;padding:9px 17px;border-radius:999px;transition:all .2s;white-space:nowrap;box-shadow:0 2px 12px rgba(122,175,194,0.45);}
-  .nav-inv::before{content:'◆';font-size:8px;opacity:.7;}
-  .nav-inv:hover{background:var(--abisal);color:#fff;box-shadow:0 4px 16px rgba(15,74,94,0.45);}
-  .nav.scrolled .nav-inv{background:var(--glaciar);color:var(--abisal);}
-  .nav.scrolled .nav-inv:hover{background:var(--abisal);color:#fff;}
-  .nav-lang{display:inline-flex;align-items:center;gap:6px;font-family:var(--it);font-size:12px;font-weight:600;letter-spacing:.06em;}
-  .nav-lang .on{color:#fff;}
-  .nav-lang a{color:rgba(255,255,255,0.5);text-decoration:none;transition:color .2s;}
-  .nav-lang a:hover{color:var(--glaciar);}
-  .nav-lang .sep{color:rgba(255,255,255,0.3);}
-  .nav.scrolled .nav-lang .on{color:var(--abisal);}
-  .nav.scrolled .nav-lang a{color:var(--piedra);}
-  .nav.scrolled .nav-lang a:hover{color:var(--bosque);}
-  .nav.scrolled .nav-lang .sep{color:var(--rule);}
-  @media(max-width:820px){.nav-links > a:not(.nav-cta):not(.nav-fund):not(.nav-inv){display:none;}.nav-links{gap:11px;}}
+/* ───────── la barra ───────── */
+.barra{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:baseline;justify-content:space-between;
+  padding:18px var(--margen);pointer-events:none;transition:color .4s}
+.barra a{pointer-events:auto;text-decoration:none}
+.marca{font-weight:600;font-size:15px;letter-spacing:-.01em}
+.marca span{font-weight:400;opacity:.7;margin-left:.5em}
+.barra nav{display:flex;gap:26px;font-size:14px}
+.barra nav a{opacity:.86}
+.barra nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.barra nav .fuerte{opacity:1;font-weight:600}
+body.claro .barra{color:var(--tinta)}
 
-  /* hero */
-  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--abisal);}
-  .hero-bg{position:absolute;inset:0;background-image:url('../assets/Fotos%20Parque%20Terrazas/DJI_20241208173004_0095_D.JPG');background-size:cover;background-position:center 45%;}
-  .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,94,0.5)0%,rgba(15,74,94,0.12)35%,rgba(15,74,94,0.9)100%);}
-  .hero-in{position:relative;z-index:2;max-width:1180px;margin:0 auto;width:100%;padding:0 40px 96px;}
-  .hero-eyebrow{font-family:var(--it);font-size:11px;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--glaciar);margin-bottom:30px;}
-  .hero h1{font-family:var(--fr);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1.12;color:#fff;max-width:640px;margin-bottom:22px;letter-spacing:-0.01em;text-wrap:balance;}
-  .hero h1 em{font-style:italic;color:var(--glaciar);}
-  .hero-rule{width:56px;height:2px;background:var(--glaciar);margin-bottom:22px;opacity:0.6;}
-  .hero-desc{font-family:var(--it);font-size:clamp(15px,1.6vw,18px);font-weight:300;color:rgba(255,255,255,0.85);max-width:540px;line-height:1.7;}
-  .hero-slogan{margin:16px 0 2px;max-width:620px;}
-  .hero-motto{display:block;font-family:var(--fr);font-style:italic;font-weight:500;font-size:clamp(19px,2.2vw,25px);color:var(--glaciar);margin-bottom:9px;letter-spacing:.01em;}
-  .hero-mission{display:block;font-family:var(--it);font-size:clamp(13px,1.45vw,15.5px);font-weight:400;letter-spacing:.02em;color:rgba(255,255,255,0.9);line-height:1.55;}
-  .hero-invite{display:block;font-family:var(--it);font-weight:600;color:#fff;margin-top:5px;letter-spacing:.01em;}
-  .scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--it);font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.5);display:flex;flex-direction:column;align-items:center;gap:8px;}
-  .scroll-cue::after{content:'';width:1px;height:30px;background:rgba(255,255,255,0.3);animation:sp 2.4s ease-in-out infinite;}
-  @keyframes sp{0%,100%{opacity:.3;transform:scaleY(1);}50%{opacity:.8;transform:scaleY(1.2);}}
+/* ───────── la escena: un solo plano fijo que baja ───────── */
+#escena{position:fixed;inset:0;height:100lvh;z-index:0;overflow:hidden;background:var(--noche)}
+.capa{position:absolute;inset:0;margin:0;visibility:hidden}
+.capa.vista{visibility:visible}
+.capa .marco{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.capa .mueve{position:absolute;inset:0;will-change:transform}
+.capa img,.capa video{width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(1.04) brightness(.93)}
+.capa .deriva{position:absolute;inset:0}
+@media (prefers-reduced-motion:no-preference){
+  .capa.vista .deriva{animation:deriva 22s ease-in-out infinite alternate}
+}
+@media (prefers-reduced-motion:no-preference){
+  .capa.primera .marco{animation:abre 1.7s cubic-bezier(.65,0,.12,1) .15s both}
+  .capa.primera .mueve img{animation:baja 2.4s cubic-bezier(.3,0,.1,1) both}
+}
+@keyframes abre{from{clip-path:inset(16% 37% 12% 37%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes baja{from{transform:scale(1.28)}to{transform:scale(1)}}
+@keyframes deriva{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.045) translate3d(-.6%,.8%,0)}}
+.capa .fondo{position:absolute;inset:0;background:var(--noche);opacity:0}
+.capa .velo{position:absolute;inset:0;pointer-events:none}
+.velo.abajo{background:linear-gradient(to top,rgba(6,32,42,.78) 0%,rgba(6,32,42,.25) 38%,rgba(6,32,42,0) 60%)}
+.velo.izq{background:linear-gradient(to right,rgba(6,32,42,.86) 0%,rgba(6,32,42,.55) 42%,rgba(6,32,42,.05) 75%)}
+.solo-movil{display:none}
+.velo.todo{background:rgba(6,32,42,.38)}
+.velo.arriba{background:linear-gradient(to bottom,rgba(6,32,42,.6) 0%,rgba(6,32,42,.18) 30%,rgba(6,32,42,0) 45%)}
 
-  /* sections */
-  .section{padding:112px 40px;}
-  .inner{max-width:1080px;margin:0 auto;}
-  .wide{max-width:1180px;margin:0 auto;}
-  .eyebrow{font-family:var(--it);font-size:10px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--helecho);margin-bottom:16px;}
-  .stitle{font-family:var(--fr);font-weight:600;font-size:clamp(30px,4vw,48px);line-height:1.12;color:var(--abisal);margin-bottom:16px;text-wrap:balance;}
-  .srule{width:56px;height:2px;background:var(--bosque);margin-bottom:32px;opacity:0.8;}
-  .ssub{font-family:var(--it);font-size:18px;line-height:1.6;color:var(--ink-soft);max-width:720px;margin-bottom:36px;}
-  .sbody p{margin-bottom:16px;color:var(--ink-soft);}
-  .sbody strong{color:var(--abisal);font-weight:600;}
+/* el plano, donde se aterriza */
+.capa.plano .fondo{opacity:0}
+.capa.plano .lamina{position:absolute;top:5vh;bottom:4vh;right:calc(var(--margen) + 170px);aspect-ratio:1000/1639;opacity:0}
+.lamina svg{width:100%;height:100%;overflow:visible}
+.lamina .predio{fill:rgba(247,246,242,.04);stroke:var(--papel);stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--d,0))}
+.lamina .lote{fill:rgba(95,165,68,calc(var(--d,0) * .2));stroke:var(--helecho);stroke-width:1.3;stroke-dasharray:1;
+  stroke-dashoffset:calc(1 - var(--d,0));cursor:pointer;transition:fill .25s}
+.lamina .lote:hover,.lamina .lote.elegido{fill:rgba(95,165,68,.85)}
+.lamina .acceso{fill:none;stroke:var(--hueso);stroke-width:2.4;stroke-dasharray:7 6;opacity:calc(var(--d,0) * .85)}
+.lamina .servidumbre{fill:none;stroke:var(--piedra);stroke-width:1.6;stroke-dasharray:3 5;opacity:var(--d,0)}
+.lamina .punto{cursor:pointer;opacity:calc(var(--d,0) * 1.4 - .4)}
+.lamina .punto circle{fill:var(--noche);stroke:var(--glaciar);stroke-width:2}
+.lamina .punto text{fill:var(--glaciar);font:600 16px var(--fuente);text-anchor:middle}
+.lamina .punto:hover circle,.lamina .punto:focus circle,.lamina .punto.activo circle{fill:var(--glaciar)}
+.lamina .punto:hover text,.lamina .punto:focus text,.lamina .punto.activo text{fill:var(--noche)}
+.lamina .punto:focus{outline:none}
+.lamina .flecha{fill:var(--glaciar);stroke:var(--glaciar);stroke-width:2}
+.lamina .escala path,.lamina .norte path{fill:none;stroke:var(--papel);stroke-width:1.5;opacity:.7}
+.lamina .escala text,.lamina .norte text{fill:var(--papel);font:500 15px var(--fuente);opacity:.7}
+.capa.plano.activa{pointer-events:auto}
+.capa:not(.activa){pointer-events:none}
+.capa.plano .desde{position:absolute;inset:0;background:center/cover no-repeat;filter:contrast(1.05) brightness(.93);opacity:0;transition:opacity .45s;pointer-events:none}
+.capa.plano .desde.ver{opacity:.62}
+.capa.plano .desde + .lamina,.capa.plano .lamina{z-index:1}
 
-  .model{background:var(--hueso);}
+/* el Camino: tres planos verticales en una ventana */
+.capa.camino .fondo{opacity:1}
+.capa.camino video{position:absolute;inset:0;opacity:0}
+.capa.camino video.va{opacity:1}
 
-  /* stat strip */
-  .stat-strip{display:flex;gap:38px;flex-wrap:wrap;margin:34px 0 4px;padding:26px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
-  .stat-strip .st{min-width:120px;}
-  .stat-strip .st b{display:block;font-family:var(--fr);font-weight:600;font-size:34px;line-height:1;color:var(--bosque);}
-  .stat-strip .st span{font-family:var(--it);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--piedra);margin-top:8px;display:block;}
+/* ───────── el instrumento: hora, lugar y superficie ───────── */
+#hud{position:fixed;left:var(--margen);bottom:22px;z-index:20;pointer-events:none;max-width:min(520px,62vw);transition:opacity .35s}
+#hud .hora{display:none}
+#hud .sup{display:none;position:absolute;right:0;top:0;font-size:13px;font-weight:600}
+#hud{min-width:0}
+#hud .datos{font-size:12.5px;line-height:1.4;margin-top:0;font-variant-numeric:tabular-nums;opacity:.9}
+#hud .lugar{font-size:12.5px;line-height:1.4;opacity:.72}
+#altimetro{position:fixed;right:calc(var(--margen) - 6px);top:22vh;height:56vh;width:12px;z-index:20;pointer-events:none;transition:opacity .35s,color .35s}
+#altimetro .regla{position:absolute;inset:0;
+  background:repeating-linear-gradient(to bottom,currentColor 0 1px,transparent 1px 9px);opacity:.38;
+  -webkit-mask:linear-gradient(to left,#000 0 5px,transparent 5px);mask:linear-gradient(to left,#000 0 5px,transparent 5px)}
+#altimetro .mayor{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,currentColor 0 1px,transparent 1px 45px);opacity:.6}
+#altimetro .aguja{position:absolute;right:0;width:26px;height:1.5px;background:currentColor;top:0;will-change:transform}
+#altimetro .lectura{position:absolute;right:38px;top:-9px;text-align:right;white-space:nowrap}
+#altimetro .ha{display:block;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#altimetro .que{display:block;font-size:11.5px;opacity:.72;margin-top:1px}
+body.sin-hud #hud{opacity:0}
+body.claro #altimetro{opacity:0}
+body.sin-hud #altimetro .lectura{opacity:0}
+body.claro #hud{opacity:0}
 
-  /* por qué ahora */
-  .now{background:var(--abisal);color:#fff;position:relative;overflow:hidden;}
-  .now .eyebrow{color:var(--glaciar);} .now .stitle{color:#fff;} .now .srule{background:var(--glaciar);}
-  .now .ssub{color:rgba(255,255,255,0.82);}
-  .now-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px;}
-  @media(max-width:820px){.now-cases{grid-template-columns:1fr;}}
-  .now-case{border-top:2px solid var(--glaciar);padding-top:18px;}
-  .now-case b{font-family:var(--fr);font-weight:600;font-size:30px;color:var(--glaciar);display:block;line-height:1;}
-  .now-case h4{font-family:var(--fr);font-weight:600;font-size:17px;color:#fff;margin:12px 0 6px;}
-  .now-case p{font-family:var(--it);font-size:13px;line-height:1.55;color:rgba(255,255,255,0.72);}
-  .now-turn{font-family:var(--fr);font-style:italic;font-size:clamp(19px,2.3vw,26px);line-height:1.4;color:#fff;max-width:720px;margin-top:44px;text-wrap:balance;}
-  .now-turn strong{color:var(--glaciar);font-style:normal;font-weight:600;}
+/* ───────── los tramos: el texto encima, como en una película ───────── */
+main{position:relative;z-index:10;overflow-x:clip;pointer-events:none}
+.tramo{position:relative;pointer-events:none}
+.tramo a,.tramo button,.tramo input,.tramo label,.tramo .toca{pointer-events:auto}
+.pega{position:sticky;top:0;height:100vh;height:100svh;padding:0 calc(var(--margen) + 150px) 0 var(--margen)}
+#inicio .pega{padding-right:var(--margen)}
+.t-160{height:160vh}.t-200{height:200vh}.t-220{height:220vh}.t-240{height:240vh}.t-260{height:260vh}
+.t-280{height:280vh}.t-320{height:320vh}.t-360{height:360vh}
 
-  /* parks */
-  .parks{background:var(--blanco);}
-  .parks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:8px;}
-  @media(max-width:880px){.parks-grid{grid-template-columns:1fr;}}
-  .park{background:var(--hueso);border-radius:6px;overflow:hidden;border-top:3px solid var(--bosque);transition:transform .4s,box-shadow .4s;}
-  .park:hover{transform:translateY(-3px);box-shadow:0 16px 40px -12px rgba(15,74,94,0.18);}
-  .park-photo{width:100%;aspect-ratio:16/10;background-size:cover;background-position:center;background-color:var(--abisal);}
-  .park-body{padding:24px 28px 28px;}
-  .park-eyebrow{font-family:var(--it);font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--helecho);margin-bottom:9px;}
-  .park-name{font-family:var(--fr);font-weight:600;font-size:22px;color:var(--abisal);margin-bottom:6px;}
-  .park-meta{font-family:var(--it);font-size:12px;color:var(--piedra);margin-bottom:12px;letter-spacing:0.02em;}
-  .park-meta b{color:var(--bosque);font-weight:600;}
-  .park-desc{font-family:var(--it);font-size:13.5px;line-height:1.6;color:var(--ink-soft);}
-  .park-tag{display:inline-block;margin-top:12px;background:var(--bosque);color:#fff;font-family:var(--it);font-size:9.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:3px 10px;border-radius:999px;}
-  .park-tag.proc{background:var(--hueso);color:var(--piedra);border:1px solid var(--rule);}
+h1,h2,h3,p{margin:0}
+.grande{font-weight:500;letter-spacing:-.04em;line-height:.9}
+.cuerpo{font-size:clamp(16px,1.2vw,19px);line-height:1.5;max-width:34em}
+.cuerpo + .cuerpo{margin-top:.8em}
+.enlaces{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:28px;font-size:16px}
+.enlaces a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+.enlaces a:hover{border-bottom-width:2px}
 
-  /* DRC band */
-  .drc{position:relative;background:var(--abisal);color:#fff;overflow:hidden;}
-  .drc-bg{position:absolute;inset:0;background-image:url('../assets/Fotos%20Parque%20Terrazas/DJI_20241208171925_0058_D.JPG');background-size:cover;background-position:center;opacity:0.20;}
-  .drc-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,94,0.6)0%,rgba(15,74,94,0.92)100%);}
-  .drc .inner{position:relative;z-index:2;}
-  .drc .eyebrow{color:var(--glaciar);} .drc .stitle{color:#fff;} .drc .sbody p{color:rgba(255,255,255,0.82);} .drc .sbody strong{color:#fff;} .drc .srule{background:var(--glaciar);}
-  .drc-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;}
-  @media(max-width:780px){.drc-cols{grid-template-columns:1fr;}}
-  .drc-box{border:1px solid rgba(122,175,194,0.28);border-radius:6px;padding:24px 26px;}
-  .drc-box .lab{font-family:var(--it);font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--glaciar);margin-bottom:14px;}
-  .drc-box ul{list-style:none;} .drc-box li{font-family:var(--it);font-size:14px;color:rgba(255,255,255,0.88);padding:7px 0 7px 16px;position:relative;}
-  .drc-box li::before{content:'';position:absolute;left:0;top:14px;width:6px;height:1px;background:var(--glaciar);}
-  .drc-pill{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;border:1px solid rgba(122,175,194,0.5);color:var(--glaciar);font-family:var(--it);font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:11px 20px;border-radius:999px;}
+/* inicio */
+#inicio .pega{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(120px,17vh,170px)}
+#inicio h1{font-size:clamp(46px,7.6vw,132px);max-width:11.5ch;font-weight:500;letter-spacing:-.045em;line-height:.9}
+#inicio .cuerpo{margin-top:26px;max-width:30em;font-size:clamp(17px,1.35vw,21px)}
 
-  /* embajadores band */
-  .gband{position:relative;height:54vh;min-height:360px;background-size:cover;background-position:center 35%;overflow:hidden;}
-  .gband::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,94,0.35)0%,rgba(15,74,94,0.68)100%);}
-  .gband-in{position:relative;z-index:2;max-width:880px;margin:0 auto;height:100%;padding:0 40px 56px;display:flex;flex-direction:column;justify-content:flex-end;}
-  .gband-eyebrow{font-family:var(--it);font-size:11px;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--glaciar);margin-bottom:16px;}
-  .gband-quote{font-family:var(--fr);font-style:italic;font-weight:500;font-size:clamp(22px,2.8vw,32px);line-height:1.3;color:#fff;max-width:720px;text-wrap:balance;}
+/* dónde */
+#lugar .pega{display:grid;grid-template-columns:1fr minmax(0,30em);align-items:end;gap:4vw;padding-bottom:clamp(120px,17vh,170px)}
+#lugar h2{font-size:clamp(46px,7.6vw,132px);line-height:.9;letter-spacing:-.045em;font-weight:500}
+#lugar .lado{padding-bottom:1.2vw}
 
-  /* cascade strip */
-  .cas-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;}
-  @media(max-width:880px){.cas-strip{grid-template-columns:1fr 1fr;gap:28px 24px;}}
-  @media(max-width:520px){.cas-strip{grid-template-columns:1fr;}}
-  .cas-strip>div{border-top:2px solid var(--bosque);padding-top:18px;}
-  .cas-strip>div>span{display:block;font-family:var(--fr);font-weight:600;font-size:14px;letter-spacing:.14em;color:var(--bosque);margin-bottom:12px;}
-  .cas-strip h4{font-family:var(--fr);font-weight:600;font-size:17px;line-height:1.25;color:var(--abisal);margin-bottom:8px;}
-  .cas-strip p{font-family:var(--it);font-size:13px;line-height:1.58;color:var(--ink-soft);}
+/* la red: el número que baja */
+#red .pega{display:flex;flex-direction:column;justify-content:center}
+.cifra{position:relative;height:clamp(120px,24vw,400px);overflow:hidden}
+.cifra b{position:absolute;left:-.04em;top:0;font-weight:300;font-size:clamp(120px,25vw,420px);line-height:.92;letter-spacing:-.065em;
+  font-variant-numeric:tabular-nums;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+.cifra b small{font-size:.22em;letter-spacing:-.02em;font-weight:400;margin-left:.12em}
+.cifra b.antes{transform:translateY(-105%)}
+.cifra b.ahora{transform:none}
+.pasos{position:relative;height:5.6em;margin-top:18px;max-width:32em}
+.pasos p{position:absolute;inset:0;font-size:clamp(17px,1.5vw,23px);line-height:1.35;opacity:0;transition:opacity .5s}
+.pasos p.ahora{opacity:1}
+.pasos p strong{font-weight:600}
 
-  .bandvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  .camino-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,94,0.5)0%,rgba(15,74,94,0.9)100%);}
+/* los parques: una ventana que se abre */
+.parque .pega{display:grid;grid-template-rows:1fr auto;align-items:end;padding-bottom:clamp(110px,15vh,150px)}
+.parque .num{position:absolute;left:0;right:0;top:calc(54vh - min(35vh,350px));transform:translateY(-52%);text-align:center;
+  font-weight:300;font-size:clamp(110px,19vw,330px);line-height:.85;letter-spacing:-.065em;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 60px rgba(6,32,42,.35)}
+.parque .num small{font-size:.2em;letter-spacing:-.01em;font-weight:400;margin-left:.1em}
+.parque .ficha{display:grid;grid-template-columns:minmax(0,22em) 1fr minmax(0,22em);gap:3vw;align-items:end}
+.parque h2{font-size:clamp(28px,2.6vw,42px);letter-spacing:-.03em;line-height:1;font-weight:500}
+.parque .estado{font-size:14px;margin-top:10px;opacity:.85}
+.parque .estado i{font-style:normal;display:inline-block;width:8px;height:8px;background:var(--helecho);margin-right:8px;vertical-align:1px}
+.parque .estado i.va{background:transparent;outline:1.5px solid var(--glaciar);outline-offset:-1.5px}
+.parque .cuerpo{grid-column:3;font-size:16px}
 
-  /* terrenos / viewer */
-  .lots{background:var(--hueso);}
-  .lots-note{font-family:var(--it);font-size:13px;color:var(--ink-soft);font-style:italic;margin-bottom:28px;padding:14px 18px;background:var(--blanco);border-left:2px solid var(--bosque);max-width:780px;border-radius:0 4px 4px 0;}
-  .viewer-wrap{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:82vh;min-height:520px;max-height:900px;margin-bottom:40px;background:#08222b;box-shadow:0 14px 44px -14px rgba(15,74,94,0.45);}
-  .viewer-frame{width:100%;height:100%;border:0;display:block;}
-  .viewer-expand{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;display:inline-flex;align-items:center;gap:7px;background:rgba(12,40,48,0.82);backdrop-filter:blur(8px);border:1px solid rgba(122,175,194,0.4);color:#fff;font-family:var(--it);font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:9px 18px;border-radius:999px;cursor:pointer;transition:background .2s;}
-  .viewer-expand:hover{background:var(--bosque);}
-  .viewer-wrap:fullscreen .viewer-expand,.viewer-wrap:-webkit-full-screen .viewer-expand{display:none;}
-  .sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px;}
-  @media(max-width:880px){.sectors{grid-template-columns:1fr;}}
-  .sector{background:var(--blanco);border-radius:6px;overflow:hidden;border-top:3px solid var(--bosque);}
-  .sector-photo{height:150px;background-size:cover;background-position:center;}
-  .sector-body{padding:22px 26px 24px;}
-  .sector-name{font-family:var(--fr);font-weight:600;font-size:20px;color:var(--abisal);margin-bottom:6px;}
-  .sector-desc{font-family:var(--it);font-size:13px;color:var(--ink-soft);line-height:1.6;}
-  .sector-chars{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px;}
-  .sector-chars span{font-family:var(--it);font-size:10.5px;letter-spacing:0.04em;color:var(--bosque);background:var(--hueso);border:1px solid var(--rule);padding:4px 11px;border-radius:999px;}
+/* la garantía */
+#garantia .pega{display:flex;flex-direction:column;justify-content:center;padding-top:70px;padding-bottom:110px}
+#garantia .ley{font-size:14px;opacity:.8;margin-bottom:18px}
+#garantia h2{font-size:clamp(40px,5.6vw,96px);max-width:10.5ch;font-weight:500;letter-spacing:-.045em;line-height:.92}
+#garantia .cuerpo{margin-top:24px;max-width:31em}
+.reglas{display:grid;grid-template-columns:repeat(2,minmax(0,19em));gap:3vw;margin-top:34px}
+.reglas h3{font-size:14px;font-weight:600;padding-bottom:10px;border-bottom:1px solid rgba(247,246,242,.5)}
+.reglas ul{list-style:none;margin:0;padding:0;font-size:15px}
+.reglas li{padding:9px 0;border-bottom:1px solid rgba(247,246,242,.18)}
 
-  /* map */
-  .mapsec{background:var(--abisal);color:#fff;padding:96px 0 0;overflow:hidden;}
-  .map-head{max-width:1180px;margin:0 auto;padding:0 40px 48px;}
-  .map-head .eyebrow{color:var(--glaciar);}
-  .map-head h2{font-family:var(--fr);font-weight:600;font-size:clamp(28px,3.6vw,44px);color:#fff;line-height:1.1;}
-  .map-head p{font-family:var(--it);color:rgba(255,255,255,0.78);max-width:680px;margin-top:14px;font-size:15px;}
-  .map-wrap{position:relative;width:100%;height:64vh;min-height:440px;max-height:680px;background:#08222b;}
-  .map-wrap iframe{width:100%;height:100%;border:0;filter:saturate(0.92) contrast(1.04);}
-  .map-corner{position:absolute;left:26px;bottom:26px;z-index:5;background:rgba(15,74,94,0.9);backdrop-filter:blur(10px);color:#fff;padding:14px 18px;border-radius:6px;border-left:2px solid var(--glaciar);font-family:var(--it);font-size:12px;line-height:1.5;max-width:290px;}
-  .map-corner strong{display:block;font-family:var(--fr);font-weight:600;font-size:14px;margin-bottom:4px;}
+/* quién hace qué */
+#quien .pega{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(120px,16vh,160px)}
+#quien .intro{max-width:30em;margin-bottom:5vh}
+#quien h2{font-size:clamp(36px,4.4vw,72px);letter-spacing:-.04em;font-weight:500;line-height:.95;margin-bottom:18px}
+.papeles{list-style:none;margin:0;padding:0}
+.papeles li{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3vw;align-items:baseline;
+  padding:14px 0;border-top:1px solid rgba(247,246,242,.35)}
+.papeles strong{font-size:clamp(26px,3.3vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.papeles span{font-size:15.5px;line-height:1.45;max-width:30em}
 
-  /* cómo se entra */
-  .enter{background:var(--blanco);}
-  .enter-hook{background:var(--abisal);color:#fff;border-radius:8px;padding:44px 46px;margin-top:8px;}
-  .enter-hook h3{font-family:var(--fr);font-weight:500;font-style:italic;font-size:clamp(24px,3vw,36px);color:#fff;line-height:1.22;max-width:640px;}
-  .enter-hook .sub{font-family:var(--it);color:rgba(255,255,255,0.78);font-size:15px;margin-top:16px;max-width:560px;line-height:1.6;}
-  .enter-ways{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;}
-  @media(max-width:880px){.enter-ways{grid-template-columns:1fr;}}
-  .way{background:var(--hueso);border-top:3px solid var(--bosque);padding:22px 24px;border-radius:0 0 6px 6px;}
-  .way h4{font-family:var(--fr);font-size:18px;color:var(--abisal);margin-bottom:6px;}
-  .way p{font-family:var(--it);font-size:13px;color:var(--ink-soft);line-height:1.55;}
-  .enter-cta{display:inline-flex;align-items:center;gap:9px;margin-top:30px;background:var(--bosque);color:#fff;font-family:var(--it);font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:15px 30px;border-radius:999px;text-decoration:none;transition:background .2s;}
-  .enter-cta:hover{background:var(--abisal);}
+/* el plano */
+#terrenos .pega{display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+#terrenos .lado{max-width:min(31em,42vw)}
+#terrenos h2{font-size:clamp(38px,4.6vw,78px);letter-spacing:-.045em;font-weight:500;line-height:.92;max-width:9ch}
+#terrenos .cuerpo{margin-top:22px}
+#terrenos .pista{font-size:14px;opacity:.75;margin-top:18px}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;margin-top:18px;opacity:.85}
+.leyenda span::before{content:"";display:inline-block;width:16px;height:9px;margin-right:7px;vertical-align:0}
+.leyenda .l-lote::before{background:rgba(95,165,68,.55);outline:1px solid var(--helecho)}
+.leyenda .l-acceso::before{height:0;border-top:2px dashed var(--hueso);vertical-align:3px}
+.leyenda .l-foto::before{width:10px;height:10px;border:2px solid var(--glaciar);border-radius:50%}
 
-  /* camino */
-  .camino{position:relative;background:var(--abisal);color:#fff;overflow:hidden;}
-  .camino-bg{position:absolute;inset:0;background-image:url('../assets/Fotos%20Parque%20Terrazas/DJI_20241208172803_0091_D.JPG');background-size:cover;background-position:center;opacity:0.26;}
-  .camino-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,94,0.55)0%,rgba(15,74,94,0.9)100%);}
-  .camino .inner{position:relative;z-index:2;text-align:center;max-width:820px;}
-  .camino .eyebrow{color:var(--glaciar);}
-  .camino h2{color:#fff;font-style:italic;font-weight:500;}
-  .camino p{font-family:var(--it);color:rgba(255,255,255,0.84);max-width:640px;margin:18px auto 0;}
+/* el vuelo 3D */
+#vuelo3d{position:relative;z-index:12;background:var(--noche);pointer-events:auto}
+#vuelo3d .cabeza{display:flex;justify-content:space-between;align-items:end;gap:4vw;padding:14vh var(--margen) 4vh}
+#vuelo3d h2{font-size:clamp(40px,5.6vw,96px);letter-spacing:-.045em;font-weight:500;line-height:.9}
+#vuelo3d .cuerpo{max-width:28em}
+.marco3d{position:relative;height:100vh;height:100svh;background:#03141b}
+.marco3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.marco3d .escudo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:28px var(--margen);
+  background:transparent;border:0;color:var(--papel);font:inherit;cursor:pointer;text-align:left}
+.marco3d .escudo span{font-size:15px;border-bottom:1px solid currentColor;padding-bottom:3px;background:rgba(6,32,42,.55);padding:8px 12px}
+.marco3d.libre .escudo{display:none}
+.credito{font-size:12.5px;opacity:.65;padding:14px var(--margen) 10vh}
 
-  /* lead form */
-  .lead{display:flex;gap:10px;max-width:460px;flex-wrap:wrap;justify-content:center;margin:0 auto;}
-  .lead input{flex:1;min-width:200px;padding:14px 18px;border:1px solid var(--rule);border-radius:999px;font-family:var(--it);font-size:15px;background:#fff;color:var(--ink);outline:none;}
-  .lead input:focus{border-color:var(--bosque);}
-  .lead button{padding:14px 26px;border:none;border-radius:999px;background:var(--bosque);color:#fff;font-family:var(--it);font-size:12.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:background .2s;}
-  .lead button:hover{background:var(--abisal);}
-  .lead-ok{font-family:var(--fr);font-style:italic;font-size:20px;color:var(--bosque);}
-  .contact-alt{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
-  .contact-alt a{display:inline-flex;align-items:center;gap:7px;font-family:var(--it);font-size:12.5px;font-weight:600;letter-spacing:0.03em;color:var(--bosque);text-decoration:none;border:1px solid var(--rule);padding:10px 18px;border-radius:999px;transition:all .2s;}
-  .contact-alt a:hover{background:var(--bosque);color:#fff;border-color:var(--bosque);}
+/* cómo se entra: papel, ya en tierra */
+#entrar{position:relative;z-index:12;background:var(--papel);color:var(--tinta);pointer-events:auto;padding:16vh var(--margen) 14vh}
+#entrar .cabeza{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5vw;align-items:end}
+#entrar h2{font-size:clamp(44px,6.8vw,118px);letter-spacing:-.05em;font-weight:500;line-height:.88}
+#entrar .cuerpo{color:var(--tinta)}
+.formas{list-style:none;margin:9vh 0 0;padding:0;counter-reset:f}
+.formas li{display:grid;grid-template-columns:4.5em minmax(0,1.2fr) minmax(0,1fr);gap:3vw;align-items:baseline;padding:26px 0;
+  border-top:1.5px solid var(--tinta);counter-increment:f}
+.formas li:last-child{border-bottom:1.5px solid var(--tinta)}
+.formas li::before{content:counter(f);font-size:15px;font-weight:600}
+.formas h3{font-size:clamp(30px,3.6vw,60px);letter-spacing:-.04em;font-weight:500;line-height:.95}
+.formas p{font-size:16px;line-height:1.5;max-width:30em}
+.formas .todavia h3{color:var(--piedra)}
+.formas .todavia p em{font-style:normal;font-weight:600}
+.render{margin:7vh 0 0 calc(4.5em + 3vw);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:3vw;align-items:end}
+.render img{width:100%;aspect-ratio:1600/832;object-fit:cover}
+.render figcaption{font-size:14px;line-height:1.45;max-width:22em}
+#entrar .enlaces{margin-top:6vh}
 
-  /* momentos */
-  .momentos{background:var(--abisal);padding:0;}
-  .momentos-head{max-width:1180px;margin:0 auto;padding:48px 40px 22px;}
-  .momentos-head .eyebrow{color:var(--glaciar);margin-bottom:0;}
-  .momentos-inner{display:grid;grid-template-columns:1fr 1fr;gap:0;}
-  .momentos-inner video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#08222b;}
-  @media(max-width:700px){.momentos-inner{grid-template-columns:1fr;}}
+/* el Camino */
+#camino .pega{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:3vw}
+#camino .izq{align-self:end;padding-bottom:clamp(120px,16vh,160px)}
+#camino h2{font-size:clamp(44px,6vw,104px);letter-spacing:-.05em;font-weight:500;line-height:.88}
+#camino .dias{font-weight:300;font-size:clamp(90px,12vw,210px);letter-spacing:-.06em;line-height:.85;font-variant-numeric:tabular-nums}
+#camino .dias small{font-size:.24em;font-weight:400;letter-spacing:-.02em;margin-left:.1em}
+#camino .hueco{width:min(25vw,47vh);height:min(78vh,calc(25vw * 16 / 9))}
+#camino .der{align-self:end;padding-bottom:clamp(120px,16vh,160px);padding-right:30px}
+#camino .der .cuerpo{font-size:16px}
 
-  /* contacto */
-  .contacto{position:relative;text-align:center;padding:120px 40px;background-image:url('../assets/Fotos%20Parque%20Terrazas/DJI_20241208111530_0014_D.JPG');background-size:cover;background-position:center;}
-  .contacto::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,246,242,0.92),rgba(237,230,214,0.97));}
-  .contacto .inner{position:relative;z-index:2;max-width:720px;}
-  .contacto h2{color:var(--abisal);font-size:clamp(30px,4vw,46px);margin-bottom:14px;}
-  .contacto p{font-family:var(--it);color:var(--ink-soft);margin-bottom:6px;}
+/* conversemos */
+#contacto .pega{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(110px,15vh,150px)}
+#contacto h2{font-size:clamp(64px,13vw,236px);letter-spacing:-.06em;font-weight:500;line-height:.82}
+.canales{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:3vw;align-items:end;margin-top:4vh}
+.canales a{font-size:clamp(19px,1.9vw,30px);letter-spacing:-.02em;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:4px;white-space:nowrap}
+.canales form{justify-self:end;display:flex;flex-direction:column;gap:8px;min-width:min(330px,100%)}
+.canales label{font-size:13px;opacity:.85}
+.canales .fila{display:flex;border-bottom:1.5px solid var(--papel)}
+.canales input{flex:1;min-width:0;background:transparent;border:0;color:var(--papel);font:inherit;font-size:17px;padding:8px 0;outline:none}
+.canales button{background:transparent;border:0;color:var(--papel);font:inherit;font-weight:600;font-size:15px;cursor:pointer;padding:8px 0 8px 14px}
+.aviso{font-size:13px;min-height:1.3em;opacity:.9}
 
-  footer{background:var(--abisal);color:rgba(255,255,255,0.62);padding:48px 40px;text-align:center;font-family:var(--it);font-size:12px;letter-spacing:0.04em;line-height:1.9;}
-  footer strong{color:rgba(255,255,255,0.9);font-weight:600;font-family:var(--fr);}
-  footer a{color:var(--glaciar);text-decoration:none;}
-  footer .foot-links{margin-top:12px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+footer{position:relative;z-index:12;background:var(--papel);color:var(--tinta);padding:9vh var(--margen) 6vh;display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;gap:5vw;align-items:start;font-size:14px;line-height:1.5}
+footer img{width:190px;height:auto}
+footer p{max-width:46em}
+footer nav{display:flex;flex-direction:column;gap:6px}
+footer nav a{text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start}
 
-  /* continental map + pin */
-  .mapfig{position:relative;margin:32px 0 0;}
-  .mapfig .mapimg{position:relative;width:100%;aspect-ratio:16/9;background-image:url('../assets/renders/cartografia-sudamerica.jpg');background-size:cover;background-position:center;border-radius:8px;box-shadow:0 18px 46px rgba(15,74,94,.16);overflow:hidden;}
-  .mappin{position:absolute;left:43%;top:80%;z-index:3;transform:translate(-50%,-50%);}
-  .mappin .dot{width:12px;height:12px;border-radius:50%;background:var(--abisal);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);position:relative;z-index:2;}
-  .mappin .ring{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;border:2px solid var(--helecho);transform:translate(-50%,-50%);animation:pinpulse 2.6s ease-out infinite;}
-  @keyframes pinpulse{0%{width:12px;height:12px;opacity:.85;}100%{width:46px;height:46px;opacity:0;}}
-  .mappin .plabel{position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(247,246,242,0.94);border:1px solid var(--rule);color:var(--abisal);font-family:var(--fr);font-size:13px;letter-spacing:.02em;padding:5px 12px;border-radius:4px;box-shadow:0 4px 14px rgba(15,74,94,.18);}
-  .mappin .plabel::before{content:'';position:absolute;right:-12px;top:50%;width:12px;height:1px;background:var(--abisal);opacity:.55;transform:translateY(-50%);}
-  @media(max-width:560px){.mappin .plabel{font-size:11px;padding:4px 9px;right:18px;}.mappin .plabel::before{right:-10px;width:10px;}}
+:focus-visible{outline:2px solid var(--glaciar);outline-offset:3px}
+
+/* ───────── teléfono ───────── */
+@media (max-width:760px){
+  body{font-size:16px}
+  .barra nav a:not(.fuerte){display:none}
+  #hud{bottom:16px;right:var(--margen);max-width:none}
+  #hud .hora{font-size:24px}
+  #hud .sup{display:inline}
+  #hud .datos,#hud .lugar{padding-right:84px}
+  .solo-movil{display:block}
+  .capa.camino .velo.abajo{background:linear-gradient(to top,rgba(6,32,42,.85) 0%,rgba(6,32,42,.45) 45%,rgba(6,32,42,.1) 70%)}
+  #altimetro .lectura{display:none}
+  .pega{padding-right:var(--margen)}
+  #garantia.tramo,#quien.tramo{height:auto}
+  #garantia .pega,#quien .pega{position:relative;height:auto;min-height:100svh;padding-top:42vh;padding-bottom:130px}
+  .velo.izq{background:linear-gradient(to top,rgba(6,32,42,.88) 0%,rgba(6,32,42,.6) 60%,rgba(6,32,42,.2) 100%)}
+  #hud .datos,#hud .lugar{font-size:11.5px}
+  #altimetro{top:26vh;height:44vh;right:8px}
+  #altimetro .lectura{right:30px}
+  #altimetro .ha{font-size:13px}
+  #altimetro .que{display:none}
+  #inicio .pega{padding-bottom:128px}
+  #inicio h1{font-size:13.2vw}
+  #lugar .pega{grid-template-columns:1fr;align-content:end;gap:22px;padding-bottom:128px}
+  #lugar h2{font-size:13.2vw}
+  .cifra{height:25vw}.cifra b{font-size:25.5vw}
+  .pasos{height:7.5em}
+  .parque .num{top:calc(44vh - min(31vh,67.5vw));font-size:30vw}
+  .parque .ficha{grid-template-columns:1fr;gap:14px}
+  .parque .cuerpo{grid-column:1;font-size:15px}
+  .parque .pega{padding-bottom:124px}
+  #garantia .pega{justify-content:flex-end;padding-bottom:116px}
+  #garantia h2{font-size:11vw}
+  .reglas{grid-template-columns:1fr;gap:18px;margin-top:22px}
+  .reglas li{padding:6px 0;font-size:14px}
+  .reglas ul{font-size:14px}
+  #quien .intro{margin-bottom:22px}
+  .papeles li{grid-template-columns:1fr;gap:4px;padding:10px 0}
+  .papeles strong{font-size:7.4vw}
+  .papeles span{font-size:14px}
+  .capa.plano .lamina{top:8vh;bottom:auto;height:50vh;right:auto;left:50%;transform:translateX(-50%)}
+  #terrenos .leyenda,#terrenos .pista{display:none}
+  #terrenos .pega{justify-content:flex-end;padding-bottom:116px}
+  #terrenos .lado{max-width:none}
+  #terrenos h2{font-size:9vw;max-width:none}
+  #terrenos .cuerpo{font-size:14.5px;margin-top:12px}
+  .leyenda{font-size:12px;margin-top:10px}
+  #vuelo3d .cabeza{flex-direction:column;align-items:flex-start;padding-top:12vh}
+  .marco3d{height:78vh}
+  #entrar .cabeza{grid-template-columns:1fr;gap:22px}
+  .formas li{grid-template-columns:1fr;gap:8px}
+  .render{margin-left:0;grid-template-columns:1fr}
+  #camino .pega{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;align-items:start;padding-top:70px}
+  #camino .hueco{display:none}
+  #camino .izq{align-self:start;padding-bottom:0}
+  #camino .der{align-self:end;padding-bottom:118px;padding-right:0}
+  #camino h2{font-size:12vw}
+  #camino .dias{font-size:26vw}
+  #contacto h2{font-size:15.4vw}
+  .canales{grid-template-columns:1fr;gap:16px}
+  .canales form{justify-self:stretch}
+  footer{grid-template-columns:1fr;gap:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cifra b,.pasos p,.capa.plano .desde{transition:none}
+}
 </style>
 </head>
 <body>
 
-<nav class="nav" id="nav">
-  <div class="nav-logo"><img src="../assets/brand/parques-logo.png" alt="Parques la Patagonia"></div>
-  <div class="nav-links">
-    <a href="#modelo">The model</a>
-    <a href="#territorio">Territory</a>
-    <a href="#terrenos">The land</a>
+<header class="barra">
+  <a class="marca" href="#inicio">Parques la Patagonia<span>Ambassadors</span></a>
+  <nav aria-label="Sections">
+    <a href="#parques">The parks</a>
+    <a href="#terrenos">The plots</a>
     <a href="#camino">The Journey</a>
-    <a href="#preguntas">FAQ</a>
-    <div class="nav-lang"><a href="../">ES</a><span class="sep">/</span><span class="on">EN</span></div>
-    <a href="#hacer-mas" class="nav-inv">Go further</a>
-    <a href="https://parqueslapatagonia.org/" target="_blank" rel="noopener" class="nav-fund">Foundation ↗</a>
-    <a href="#contacto" class="nav-cta">Let’s talk</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="hero-bg"><video class="bandvid" autoplay muted loop playsinline poster="../media/hero.jpg"><source src="../media/hero.mp4" type="video/mp4"></video></div>
-  <div class="hero-in">
-    <div class="hero-eyebrow">A network of private conservation parks · Chilean Patagonia</div>
-    <h1>Become the ambassador of a territory<br><em>protected forever.</em></h1>
-    <div class="hero-slogan">
-      <span class="hero-motto">Patagonia Forever</span>
-      <span class="hero-mission">Protecting nature, strengthening communities, building legacy.</span>
-      <span class="hero-invite">Invest in a movement with real impact.</span>
-    </div>
-    <div class="hero-rule"></div>
-    <p class="hero-desc">Acquire a piece of land within a network of private parks in Chilean Patagonia, protected by the Real Right of Conservation. Those who enter become the guardians of a territory that will exist forever.</p>
-  </div>
-  <div class="scroll-cue">Discover</div>
+    <a class="fuerte" href="#contacto">Let's talk</a>
+    <a href="../" lang="es" hreflang="es">Español</a>
+  </nav>
 </header>
 
-<!-- DÓNDE QUEDA · CARTOGRAFÍA -->
-<section class="section" id="donde" style="background:linear-gradient(180deg,#f7f6f2,#ede6d6);">
-  <div class="inner">
-    <div class="eyebrow">Where is it?</div>
-    <h2 class="stitle">At the end of the world, in Aysén.</h2>
-    <div class="srule"></div>
-    <p class="ssub">At the far south of South America, in Chilean Patagonia — the Aysén Region, in the basin of <b>Lago General Carrera</b>, the second-largest lake on the continent, <b>around the Torres del Avellano</b>. Glacial water, native lenga and ñirre forest, mountains of monumental scale. Here are our parks.</p>
-    <div class="map-wrap" style="border-radius:8px;overflow:hidden;box-shadow:0 18px 46px rgba(15,74,94,.16);margin-top:8px;">
-      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Puerto%20S%C3%A1nchez,%20Ays%C3%A9n,%20Chile&z=3&output=embed"></iframe>
-      <div class="map-corner"><strong>Aysén Region</strong>Río Ibáñez commune · Lago General Carrera · Chilean Patagonia<br><a href="../mapa-terrenos.html" style="pointer-events:auto;color:var(--glaciar);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;display:block;margin-top:6px;text-decoration:underline;">Open interactive land map →</a></div>
-    </div>
-  </div>
-</section>
+<!-- La escena: todas las imágenes del descenso, una encima de otra. El scroll decide cuál se ve y cuánto. -->
+<div id="escena">
+  <figure class="capa primera" data-tramo="inicio" data-entra="base" data-zoom="1.02 1.42" data-foco="47% 78%"
+    data-hora="17:13" data-dia="8 Dec 2024" data-coord="46.5749° S, 72.5153° W" data-lugar="Drone flight over Terrazas del Lago" data-ha="Aysén" data-que="Chilean Patagonia">
+    <div class="marco"><div class="mueve"><div class="deriva"><img src="../assets/inicio/img/vuelo-08.jpg" alt="Lake General Carrera from the air, with the snowy range behind and the Terrazas del Lago hill in front" fetchpriority="high"></div></div></div>
+    <div class="velo abajo"></div><div class="velo arriba"></div>
+    <figcaption class="oculto">Drone flight over Terrazas del Lago. 8 Dec 2024, 17:13 · 46.5749° S, 72.5153° W</figcaption>
+  </figure>
 
-<!-- POR QUÉ AHORA -->
-<section class="section now">
-  <div class="inner">
-    <div class="eyebrow">Why now</div>
-    <h2 class="stitle">Patagonia is changing. The question is how.</h2>
-    <div class="srule"></div>
-    <p class="ssub">Infrastructure is arriving: the paving of the Carretera Austral and the expansion of Balmaceda airport bring the south closer than ever. Where growth arrived without a model, the landscape paid the price. Three comparable places show it.</p>
-    <div class="now-cases">
-      <div class="now-case"><b>+204%</b><h4>Puerto Varas</h4><p>Population growth in 15 years; Lake Llanquihue with critical algal-bloom episodes. A destination that became saturated.</p></div>
-      <div class="now-case"><b>2017</b><h4>Villarrica</h4><p>The lake declared a «saturated zone» after the mass sale of subdivisions and growth without rules.</p></div>
-      <div class="now-case"><b>Cerro Castillo</b><h4>Aysén, today</h4><p>Private land subdivided and fragmented at an accelerating pace, with no framework to protect it.</p></div>
-    </div>
-    <p class="now-turn">The wave arrives either way. The only decision is <strong>how</strong>: a model that subdivides and depletes, or one that protects the territory with permanent rules — so it still exists a hundred years from now.</p>
-  </div>
-</section>
+  <figure class="capa" data-tramo="lugar" data-entra="zoom" data-zoom="1 1.38" data-foco="40% 52%"
+    data-hora="17:30" data-dia="8 Dec 2024" data-coord="46.5853° S, 72.5164° W" data-lugar="Terrazas del Lago, with Lake General Carrera behind" data-ha="General Carrera" data-que="the lake">
+    <div class="marco"><div class="mueve"><div class="deriva"><img data-src="../assets/inicio/img/apertura.jpg" alt="The islands of Lake General Carrera, turquoise water, and the mountains behind"></div></div></div>
+    <div class="velo abajo"></div>
+    <figcaption class="oculto">Terrazas del Lago, with Lake General Carrera behind. 8 Dec 2024, 17:30 · 46.5853° S, 72.5164° W</figcaption>
+  </figure>
 
-<!-- MODELO -->
-<section class="section model" id="modelo">
-  <div class="inner">
-    <div class="eyebrow">The model</div>
-    <h2 class="stitle">Conservation and living, on the same side.</h2>
-    <div class="srule"></div>
-    <p class="ssub">Parques la Patagonia is a network of private conservation parks in the Aysén Region. Within each park, a few habitable parcels of land coexist with conservation. Every purchase funds the protection of the park and its expansion into new areas — three entities, one purpose.</p>
-    <div class="cyc">
-      <style>
-      .cyc{margin-top:16px}
-      .cyc-stage{max-width:720px;margin:0 auto}
-      .cyc-stage svg{width:100%;height:auto;display:block;overflow:visible}
-      .cyc-node{transform-box:fill-box;transform-origin:center;animation:cycpulse 4.2s ease-in-out infinite}
-      .cyc-node.n2{animation-delay:1.4s}.cyc-node.n3{animation-delay:2.8s}
-      @keyframes cycpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-      .cyc-halo{transform-box:fill-box;transform-origin:center;animation:cychalo 4.2s ease-in-out infinite}
-      .cyc-halo.n2{animation-delay:1.4s}.cyc-halo.n3{animation-delay:2.8s}
-      @keyframes cychalo{0%,100%{opacity:0;transform:scale(.82)}45%{opacity:.42;transform:scale(1.18)}}
-      .cyc-name{font-family:var(--fr);font-weight:600;font-size:21px;fill:#0F4A5E}
-      .cyc-role{font-family:var(--it);font-size:12px;fill:#6a8472}
-      .cyc-flow{font-family:var(--it);font-weight:600;font-size:11px;letter-spacing:.14em;fill:#3E6B4F}
-      .cyc-core-k{font-family:var(--it);font-weight:600;font-size:11px;letter-spacing:.18em;fill:#7AAFC2}
-      .cyc-core-t{font-family:var(--fr);font-style:italic;font-size:18px;fill:#F7F6F2}
-      .cyc-cap{text-align:center;font-family:var(--fr);font-style:italic;font-weight:500;font-size:clamp(17px,2vw,22px);line-height:1.45;color:#0F4A5E;max-width:680px;margin:14px auto 0;text-wrap:balance}
-      .cyc-cap strong{font-style:normal}
-      @media(prefers-reduced-motion:reduce){.cyc-node,.cyc-halo,.cyc-arrow{animation:none!important}}
-      </style>
-      <div class="cyc-stage">
-      <svg viewBox="0 0 920 620" role="img" aria-label="The symbiotic cycle: project, foundation and community sustain the territory forever">
-        <circle class="cyc-halo n1" cx="460" cy="150" r="70" fill="#3E6B4F"/>
-        <circle class="cyc-halo n2" cx="700" cy="455" r="70" fill="#3E6B4F"/>
-        <circle class="cyc-halo n3" cx="220" cy="455" r="70" fill="#3E6B4F"/>
-        <path id="cycA" fill="none" stroke="#3E6B4F" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="2 9" d="M460,150 Q655,300 700,455"/>
-        <path id="cycB" fill="none" stroke="#3E6B4F" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="2 9" d="M700,455 Q460,548 220,455"/>
-        <path id="cycC" fill="none" stroke="#3E6B4F" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="2 9" d="M220,455 Q265,300 460,150"/>
-        <g fill="#5FA544">
-          <path class="cyc-arrow" d="M-5,-4 L7,0 L-5,4 L-1,0 Z"><animateMotion dur="4.6s" repeatCount="indefinite" rotate="auto"><mpath href="#cycA"/></animateMotion></path>
-          <path class="cyc-arrow" d="M-5,-4 L7,0 L-5,4 L-1,0 Z"><animateMotion dur="4.6s" begin="2.3s" repeatCount="indefinite" rotate="auto"><mpath href="#cycA"/></animateMotion></path>
-          <path class="cyc-arrow" d="M-5,-4 L7,0 L-5,4 L-1,0 Z"><animateMotion dur="4.6s" begin="1.5s" repeatCount="indefinite" rotate="auto"><mpath href="#cycB"/></animateMotion></path>
-          <path class="cyc-arrow" d="M-5,-4 L7,0 L-5,4 L-1,0 Z"><animateMotion dur="4.6s" begin="3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#cycB"/></animateMotion></path>
-          <path class="cyc-arrow" d="M-5,-4 L7,0 L-5,4 L-1,0 Z"><animateMotion dur="4.6s" begin="3s" repeatCount="indefinite" rotate="auto"><mpath href="#cycC"/></animateMotion></path>
-          <path class="cyc-arrow" d="M-5,-4 L7,0 L-5,4 L-1,0 Z"><animateMotion dur="4.6s" begin="0.7s" repeatCount="indefinite" rotate="auto"><mpath href="#cycC"/></animateMotion></path>
-        </g>
-        <text class="cyc-flow" x="628" y="246" text-anchor="middle">FUNDS THE PROTECTION</text>
-        <text class="cyc-flow" x="460" y="536" text-anchor="middle">PERPETUAL GUARANTEE</text>
-        <text class="cyc-flow" x="292" y="246" text-anchor="middle">SUSTAINS AND GROWS IT</text>
-        <circle cx="460" cy="353" r="92" fill="#0F4A5E"/>
-        <circle cx="460" cy="353" r="92" fill="none" stroke="#3E6B4F" stroke-opacity=".5"/>
-        <text x="460" y="338" text-anchor="middle" class="cyc-core-k">THE TERRITORY</text>
-        <text x="460" y="362" text-anchor="middle" class="cyc-core-t">protected</text>
-        <text x="460" y="384" text-anchor="middle" class="cyc-core-t">forever</text>
-        <g class="cyc-node n1"><circle cx="460" cy="150" r="70" fill="#F7F6F2" stroke="#3E6B4F" stroke-width="2"/>
-          <text x="460" y="144" text-anchor="middle" class="cyc-name">Project</text>
-          <text x="460" y="167" text-anchor="middle" class="cyc-role">sells and expands</text></g>
-        <g class="cyc-node n2"><circle cx="700" cy="455" r="70" fill="#F7F6F2" stroke="#3E6B4F" stroke-width="2"/>
-          <text x="700" y="449" text-anchor="middle" class="cyc-name">Foundation</text>
-          <text x="700" y="472" text-anchor="middle" class="cyc-role">safeguards the right</text></g>
-        <g class="cyc-node n3"><circle cx="220" cy="455" r="70" fill="#F7F6F2" stroke="#3E6B4F" stroke-width="2"/>
-          <text x="220" y="449" text-anchor="middle" class="cyc-name">Community</text>
-          <text x="220" y="472" text-anchor="middle" class="cyc-role">of ambassadors</text></g>
-      </svg>
-      </div>
-      <p class="cyc-cap">A symbiotic ecosystem: the sale funds the protection, the protection provides a perpetual guarantee, and the community of ambassadors sustains it and makes it grow. <strong>Every protected parcel makes the next one possible.</strong></p>
-    </div>
-  </div>
-</section>
+  <figure class="capa" data-tramo="red" data-entra="ventana" data-zoom="1 1.3" data-foco="52% 70%"
+    data-hora="11:15" data-dia="8 Dec 2024" data-coord="46.5909° S, 72.5192° W" data-lugar="Drone flight over Terrazas del Lago" data-ha="17,000 ha" data-que="the network in 2040">
+    <div class="fondo"></div>
+    <div class="marco"><div class="mueve"><div class="deriva"><img data-src="../assets/inicio/img/vuelo-01.jpg" alt="A snowy range over a forested valley, seen from the air"></div></div></div>
+    <div class="velo todo"></div>
+    <figcaption class="oculto">Drone flight over Terrazas del Lago. 8 Dec 2024, 11:15 · 46.5909° S, 72.5192° W</figcaption>
+  </figure>
 
-<!-- TERRITORIO + PARQUES -->
-<section class="section parks" id="territorio">
-  <div class="wide">
-    <div class="eyebrow">The territory</div>
-    <h2 class="stitle">One of the best-preserved ecosystems on the planet.</h2>
-    <div class="srule"></div>
-    <p class="ssub">Above Lago General Carrera, in the Río Ibáñez commune — native lenga and ñirre forest, glacial rivers and lagoons, mountains of monumental scale. Most of the territory remains protected; only a small area allows living spaces integrated into the landscape.</p>
-    <div class="stat-strip">
-      <div class="st"><b>1,122 ha</b><span>across three parks · DRC registered in two</span></div>
-      <div class="st"><b>3</b><span>parks in the network</span></div>
-      <div class="st"><b>5,000 ha</b><span>2030 goal</span></div>
-      <div class="st"><b>17,000 ha</b><span>2040 vision · corridor</span></div>
-    </div>
-    <div class="parks-grid" style="margin-top:34px;">
-      <div class="park">
-        <div class="park-photo" style="background-image:url('../assets/parques/terrazas.jpg');"></div>
-        <div class="park-body"><div class="park-eyebrow">Now available</div><div class="park-name">Terrazas del Lago</div><div class="park-meta"><b>148 ha</b> · DRC registered · above General Carrera</div><p class="park-desc">Natural terraces and open views toward the lake and the mountains. Where it is possible to become an ambassador today.</p><span class="park-tag">Land available</span></div>
-      </div>
-      <div class="park">
-        <div class="park-photo" style="background-image:url('../assets/parques/muller.jpg');"></div>
-        <div class="park-body"><div class="park-eyebrow">The origin</div><div class="park-name">Glaciares del Río Müller</div><div class="park-meta"><b>270 ha</b> · DRC registered · the founding park</div><p class="park-desc">The park that gave rise to the project. Lenga forests, glacial lagoons, and more than twenty years of active conservation.</p></div>
-      </div>
-      <div class="park">
-        <div class="park-photo" style="background-image:url('../assets/Fotos%20Avellano/web/avellano-caballos-valle.jpg');background-position:center 58%;"></div>
-        <div class="park-body"><div class="park-eyebrow">Culture + nature</div><div class="park-name">La Ponderosa del Avellano</div><div class="park-meta"><b>704 ha</b> · DRC in registration · Valle de Avellanos</div><p class="park-desc">Where Patagonian nature and culture coexist — herders, transhumance, and a landscape of deep territorial identity.</p></div>
-      </div>
-    </div>
-    <p style="font-family:var(--it);font-size:12px;color:var(--piedra);margin-top:22px;font-style:italic;">The Sierra del Avellano is part of a biological corridor linking protected areas of Patagonia. Our parks are part of that fabric — the 2040 vision is to contribute to a continuous conservation corridor.</p>
-  </div>
-</section>
+  <figure class="capa" data-tramo="avellano" data-entra="ventana" data-zoom="1 1.22" data-foco="42% 70%"
+    data-hora="09:09" data-dia="10 Mar 2025" data-coord="" data-lugar="Horses in the valley, Avellano" data-ha="704 ha" data-que="La Ponderosa del Avellano">
+    <div class="fondo"></div>
+    <div class="marco"><div class="mueve"><div class="deriva"><img data-src="../assets/inicio/img/avellano.jpg" alt="Two riders and a dog cross a grassy valley below the Avellano hills"></div></div></div>
+    <div class="velo abajo"></div><div class="velo arriba"></div>
+    <figcaption class="oculto">Horses in the valley, Avellano. 10 Mar 2025, 09:09</figcaption>
+  </figure>
 
-<!-- DRC -->
-<section class="section drc">
-  <div class="drc-bg"></div>
-  <div class="inner">
-    <div class="eyebrow">The guarantee</div>
-    <h2 class="stitle">Permanent protection, independent of the owner.</h2>
-    <div class="srule"></div>
-    <div class="sbody"><p>The <strong>Real Right of Conservation</strong> (Chilean Law No. 20.930) sets permanent conservation conditions on the territory, no matter who owns it in the future. It is registered with the Real Estate Registrar and stays with the land forever. It is not a restriction — it is a guarantee: it ensures your surroundings remain intact.</p></div>
-    <span class="drc-pill">Chilean Law No. 20.930 · Real Right of Conservation</span>
-    <div class="drc-cols">
-      <div class="drc-box"><div class="lab">What the ambassador can do</div><ul>
-        <li>Inhabit the land with construction integrated into the landscape</li>
-        <li>Walk the trails and access the entire park</li>
-        <li>Build under low-intervention principles</li>
-        <li>Transfer their land (the DRC stays with the new owner)</li>
-      </ul></div>
-      <div class="drc-box"><div class="lab">What is not allowed</div><ul>
-        <li>Logging or resource extraction</li>
-        <li>Construction that alters the landscape</li>
-        <li>Activities that harm native flora and fauna</li>
-        <li>Fragmenting or subdividing the land</li>
-      </ul></div>
-    </div>
-  </div>
-</section>
+  <figure class="capa" data-tramo="muller" data-entra="ventana" data-zoom="1 1.25" data-foco="55% 75%"
+    data-hora="16:48" data-dia="6 Dec 2024" data-coord="46.5022° S, 72.5294° W" data-lugar="Glaciares del Río Müller" data-ha="270 ha" data-que="Glaciares del Río Müller">
+    <div class="fondo"></div>
+    <div class="marco"><div class="mueve"><div class="deriva"><img data-src="../assets/inicio/img/muller.jpg" alt="The Río Müller valley between snowy peaks, with the river below"></div></div></div>
+    <div class="velo abajo"></div><div class="velo arriba"></div>
+    <figcaption class="oculto">Glaciares del Río Müller. 6 Dec 2024, 16:48 · 46.5022° S, 72.5294° W</figcaption>
+  </figure>
 
-<!-- BAND: bosque -->
-<div class="gband" style="height:48vh;min-height:320px;">
-  <video class="bandvid lazyvid" muted loop playsinline preload="none" poster="../media/bosque.jpg"><source data-src="../media/bosque.mp4" type="video/mp4"></video>
-  <div class="gband-in">
-    <div class="gband-eyebrow">What we protect</div>
-    <div class="gband-quote">Native forest, water that still runs clean, wildlife that still finds silence.</div>
-  </div>
+  <figure class="capa" data-tramo="terrazas" data-entra="ventana" data-zoom="1 1.34" data-foco="50% 72%"
+    data-hora="17:13" data-dia="8 Dec 2024" data-coord="46.5749° S, 72.5153° W" data-lugar="Terrazas del Lago from the top of the property" data-ha="148 ha" data-que="Terrazas del Lago">
+    <div class="fondo"></div>
+    <div class="marco"><div class="mueve"><div class="deriva"><img data-src="../assets/inicio/img/terrazas.jpg" alt="The terraces of the property run down to Lake General Carrera"></div></div></div>
+    <div class="velo abajo"></div><div class="velo arriba"></div>
+    <figcaption class="oculto">Terrazas del Lago from the top of the property. 8 Dec 2024, 17:13 · 46.5749° S, 72.5153° W</figcaption>
+  </figure>
+
+  <figure class="capa" data-tramo="garantia" data-entra="zoom" data-zoom="1 1.32" data-foco="58% 62%"
+    data-hora="17:15" data-dia="8 Dec 2024" data-coord="46.5795° S, 72.5161° W" data-lugar="Drone flight over Terrazas del Lago" data-ha="148 ha" data-que="Terrazas del Lago">
+    <div class="marco"><div class="mueve"><div class="deriva"><img data-src="../assets/inicio/img/vuelo-09.jpg" alt="The hill of the property seen almost from above, with the lake behind"></div></div></div>
+    <div class="velo izq"></div>
+    <figcaption class="oculto">Drone flight over Terrazas del Lago. 8 Dec 2024, 17:15 · 46.5795° S, 72.5161° W</figcaption>
+  </figure>
+
+  <figure class="capa" data-tramo="quien" data-entra="zoom" data-zoom="1 1.6" data-foco="62% 66%"
+    data-hora="17:19" data-dia="8 Dec 2024" data-coord="46.5814° S, 72.5164° W" data-lugar="Drone flight over Terrazas del Lago" data-ha="148 ha" data-que="Terrazas del Lago">
+    <div class="marco"><div class="mueve"><div class="deriva"><img data-src="../assets/inicio/img/vuelo-10.jpg" alt="Lenga forest and rock on the property from above, with the lake at the top"></div></div></div>
+    <div class="velo abajo"></div><div class="velo todo"></div>
+    <figcaption class="oculto">Drone flight over Terrazas del Lago. 8 Dec 2024, 17:19 · 46.5814° S, 72.5164° W</figcaption>
+  </figure>
+
+  <figure class="capa plano" data-tramo="terrenos" data-entra="plano"
+    data-hora="" data-dia="The real plan of the Terrazas del Lago property" data-coord="Plots, access road, easements and the flight points" data-lugar="" data-ha="147.94 ha" data-que="the property">
+    <div class="fondo"></div>
+    <div class="desde" id="desde" role="img" aria-label=""></div>
+    <div class="lamina" id="lamina" aria-label="Plan of the Terrazas del Lago property"></div>
+    <figcaption class="oculto">The real plan of the Terrazas del Lago property, with the plots and the points where each photo of the 8 December 2024 flight was taken.</figcaption>
+  </figure>
+
+  <figure class="capa camino" data-tramo="camino" data-entra="ventana-fija" data-ha="6 days" data-que="The Ambassador's Journey">
+    <div class="fondo"></div>
+    <div class="marco">
+      <video muted playsinline loop preload="none" poster="../assets/inicio/img/camino-portada.jpg" data-src="../assets/inicio/video/camino-ancho.mp4" data-src-movil="../assets/inicio/video/camino-alto.mp4"
+        data-hora="" data-dia="" data-coord="" data-lugar="Río Müller valley. Footage shot in the valley, edited in September 2024"></video>
+    </div>
+    <div class="velo abajo"></div><div class="velo arriba solo-movil"></div>
+    <figcaption class="oculto">Video of the Río Müller valley, footage shot in the valley (edited in September 2024), the same as on the front page of The Ambassador's Journey.</figcaption>
+  </figure>
+
+  <figure class="capa" data-tramo="contacto" data-entra="ventana" data-zoom="1 1.18" data-foco="38% 60%"
+    data-hora="12:54" data-dia="7 Mar 2025" data-coord="" data-lugar="Rider by the lake, Avellano" data-ha="" data-que="">
+    <div class="fondo"></div>
+    <div class="marco"><div class="mueve"><div class="deriva"><img data-src="../assets/inicio/img/comunidad.jpg" alt="A rider comes down a grassy trail towards the lake"></div></div></div>
+    <div class="velo abajo"></div><div class="velo todo"></div>
+    <figcaption class="oculto">Rider by the lake, Avellano. 7 Mar 2025, 12:54</figcaption>
+  </figure>
 </div>
 
-<!-- IMPACTO -->
-<section class="section model">
-  <div class="inner">
-    <div class="eyebrow">Your impact</div>
-    <h2 class="stitle">One parcel that ignites a network.</h2>
-    <div class="srule"></div>
-    <p class="ssub">When you buy a piece of land and become an ambassador, you don’t just protect your own parcel — you join a community that grows the protected territory. And it doesn’t stop with you.</p>
+<div id="hud" aria-hidden="true"><div class="hora"></div><span class="sup"></span><div class="datos"></div><div class="lugar"></div></div>
+<div id="altimetro" aria-hidden="true"><div class="regla"></div><div class="mayor"></div>
+  <div class="aguja"><div class="lectura"><span class="ha"></span><span class="que"></span></div></div></div>
 
-    <div class="terr">
-      <style>
-      .terr{margin-top:20px}
-      .terr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
-      @media(max-width:760px){.terr-grid{grid-template-columns:1fr;gap:14px;max-width:340px;margin:0 auto}}
-      .terr-panel{text-align:center}
-      .terr-when{font-family:var(--fr);font-style:italic;font-size:14px;color:var(--abisal);margin-bottom:9px}
-      .terr-map{background:var(--blanco);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;box-shadow:0 6px 20px -12px rgba(15,74,94,.22)}
-      .terr-map svg{width:100%;height:auto;display:block}
-      .hx{stroke-width:1.1;stroke-linejoin:round}
-      .hx.off{fill:#EDE6D6;stroke:#DED8C8}
-      .hx.core{fill:#0F4A5E;stroke:#0F4A5E}
-      .hx.mid{fill:#3E6B4F;stroke:#3E6B4F}
-      .hx.new{fill:#5FA544;stroke:#5FA544}
-      .terr-num{font-family:var(--fr);font-weight:700;font-size:clamp(28px,3.4vw,38px);color:var(--bosque);line-height:1;margin-top:15px}
-      .terr-num small{font-size:.44em;font-weight:600;color:var(--piedra);letter-spacing:.02em}
-      .terr-lab{font-family:var(--it);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--piedra);margin-top:8px;line-height:1.4}
-      .terr-legend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:26px auto 0;font-family:var(--it);font-size:11.5px;color:var(--piedra)}
-      .terr-legend span{display:inline-flex;align-items:center;gap:7px}
-      .terr-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
-      .terr-cap{text-align:center;font-family:var(--fr);font-style:italic;font-weight:500;font-size:clamp(17px,2vw,22px);line-height:1.4;color:var(--abisal);max-width:720px;margin:22px auto 0;text-wrap:balance}
-      .terr-cap strong{font-style:normal;font-weight:600}
-      .terr-foot{text-align:center;font-family:var(--it);font-size:11px;color:#9aa89e;margin-top:9px;font-style:italic}
-      </style>
-      <div class="terr-grid">
-        <div class="terr-panel">
-          <div class="terr-when">Today</div>
-          <div class="terr-map"><svg viewBox="-5.0 -13.6 129.2 104.6" role="img" aria-hidden="true"><polygon class="hx core" points="29.0,60.6 29.0,68.4 22.3,72.2 15.6,68.4 15.6,60.6 22.3,56.8"/><polygon class="hx core" points="21.6,47.7 21.6,55.5 14.9,59.3 8.2,55.5 8.2,47.7 14.9,43.9"/><polygon class="hx core" points="36.5,47.7 36.5,55.5 29.8,59.3 23.1,55.5 23.1,47.7 29.8,43.9"/><polygon class="hx off" points="43.9,60.6 43.9,68.4 37.2,72.2 30.5,68.4 30.5,60.6 37.2,56.8"/><polygon class="hx off" points="14.2,34.8 14.2,42.6 7.4,46.4 0.7,42.6 0.7,34.8 7.4,31.0"/><polygon class="hx off" points="29.0,34.8 29.0,42.6 22.3,46.4 15.6,42.6 15.6,34.8 22.3,31.0"/><polygon class="hx off" points="51.4,73.5 51.4,81.3 44.7,85.1 38.0,81.3 38.0,73.5 44.7,69.7"/><polygon class="hx off" points="51.4,47.7 51.4,55.5 44.7,59.3 38.0,55.5 38.0,47.7 44.7,43.9"/><polygon class="hx off" points="43.9,34.8 43.9,42.6 37.2,46.4 30.5,42.6 30.5,34.8 37.2,31.0"/><polygon class="hx off" points="58.8,60.6 58.8,68.4 52.1,72.2 45.4,68.4 45.4,60.6 52.1,56.8"/><polygon class="hx off" points="21.6,21.9 21.6,29.7 14.9,33.5 8.2,29.7 8.2,21.9 14.9,18.1"/><polygon class="hx off" points="36.5,21.9 36.5,29.7 29.8,33.5 23.1,29.7 23.1,21.9 29.8,18.1"/><polygon class="hx off" points="66.3,73.5 66.3,81.3 59.6,85.1 52.9,81.3 52.9,73.5 59.6,69.7"/><polygon class="hx off" points="58.8,34.8 58.8,42.6 52.1,46.4 45.4,42.6 45.4,34.8 52.1,31.0"/><polygon class="hx off" points="66.3,47.7 66.3,55.5 59.6,59.3 52.9,55.5 52.9,47.7 59.6,43.9"/><polygon class="hx off" points="73.7,60.6 73.7,68.4 67.0,72.2 60.3,68.4 60.3,60.6 67.0,56.8"/><polygon class="hx off" points="51.4,21.9 51.4,29.7 44.7,33.5 38.0,29.7 38.0,21.9 44.7,18.1"/><polygon class="hx off" points="29.0,9.0 29.0,16.8 22.3,20.6 15.6,16.8 15.6,9.0 22.3,5.2"/><polygon class="hx off" points="43.9,9.0 43.9,16.8 37.2,20.6 30.5,16.8 30.5,9.0 37.2,5.2"/><polygon class="hx off" points="81.2,73.5 81.2,81.3 74.5,85.1 67.8,81.3 67.8,73.5 74.5,69.7"/><polygon class="hx off" points="73.7,34.8 73.7,42.6 67.0,46.4 60.3,42.6 60.3,34.8 67.0,31.0"/><polygon class="hx off" points="66.3,21.9 66.3,29.7 59.6,33.5 52.9,29.7 52.9,21.9 59.6,18.1"/><polygon class="hx off" points="81.2,47.7 81.2,55.5 74.5,59.3 67.8,55.5 67.8,47.7 74.5,43.9"/><polygon class="hx off" points="88.6,60.6 88.6,68.4 81.9,72.2 75.2,68.4 75.2,60.6 81.9,56.8"/><polygon class="hx off" points="58.8,9.0 58.8,16.8 52.1,20.6 45.4,16.8 45.4,9.0 52.1,5.2"/><polygon class="hx off" points="81.2,21.9 81.2,29.7 74.5,33.5 67.8,29.7 67.8,21.9 74.5,18.1"/><polygon class="hx off" points="88.6,34.8 88.6,42.6 81.9,46.4 75.2,42.6 75.2,34.8 81.9,31.0"/><polygon class="hx off" points="51.4,-3.9 51.4,3.9 44.7,7.7 38.0,3.9 38.0,-3.9 44.7,-7.7"/><polygon class="hx off" points="73.7,9.0 73.7,16.8 67.0,20.6 60.3,16.8 60.3,9.0 67.0,5.2"/><polygon class="hx off" points="96.1,47.7 96.1,55.5 89.4,59.3 82.7,55.5 82.7,47.7 89.4,43.9"/><polygon class="hx off" points="66.3,-3.9 66.3,3.9 59.6,7.7 52.9,3.9 52.9,-3.9 59.6,-7.7"/><polygon class="hx off" points="103.5,60.6 103.5,68.4 96.8,72.2 90.1,68.4 90.1,60.6 96.8,56.8"/><polygon class="hx off" points="96.1,21.9 96.1,29.7 89.4,33.5 82.7,29.7 82.7,21.9 89.4,18.1"/><polygon class="hx off" points="88.6,9.0 88.6,16.8 81.9,20.6 75.2,16.8 75.2,9.0 81.9,5.2"/><polygon class="hx off" points="103.5,34.8 103.5,42.6 96.8,46.4 90.1,42.6 90.1,34.8 96.8,31.0"/><polygon class="hx off" points="111.0,47.7 111.0,55.5 104.3,59.3 97.6,55.5 97.6,47.7 104.3,43.9"/><polygon class="hx off" points="81.2,-3.9 81.2,3.9 74.5,7.7 67.8,3.9 67.8,-3.9 74.5,-7.7"/><polygon class="hx off" points="111.0,21.9 111.0,29.7 104.3,33.5 97.6,29.7 97.6,21.9 104.3,18.1"/><polygon class="hx off" points="103.5,9.0 103.5,16.8 96.8,20.6 90.1,16.8 90.1,9.0 96.8,5.2"/><polygon class="hx off" points="118.4,34.8 118.4,42.6 111.7,46.4 105.0,42.6 105.0,34.8 111.7,31.0"/></svg></div>
-          <div class="terr-num">1,122<small> ha</small></div>
-          <div class="terr-lab">protected · 100% under DRC</div>
-        </div>
-        <div class="terr-panel">
-          <div class="terr-when">2030</div>
-          <div class="terr-map"><svg viewBox="-5.0 -13.6 129.2 104.6" role="img" aria-hidden="true"><polygon class="hx core" points="29.0,60.6 29.0,68.4 22.3,72.2 15.6,68.4 15.6,60.6 22.3,56.8"/><polygon class="hx core" points="21.6,47.7 21.6,55.5 14.9,59.3 8.2,55.5 8.2,47.7 14.9,43.9"/><polygon class="hx core" points="36.5,47.7 36.5,55.5 29.8,59.3 23.1,55.5 23.1,47.7 29.8,43.9"/><polygon class="hx mid" points="43.9,60.6 43.9,68.4 37.2,72.2 30.5,68.4 30.5,60.6 37.2,56.8"/><polygon class="hx mid" points="14.2,34.8 14.2,42.6 7.4,46.4 0.7,42.6 0.7,34.8 7.4,31.0"/><polygon class="hx mid" points="29.0,34.8 29.0,42.6 22.3,46.4 15.6,42.6 15.6,34.8 22.3,31.0"/><polygon class="hx mid" points="51.4,73.5 51.4,81.3 44.7,85.1 38.0,81.3 38.0,73.5 44.7,69.7"/><polygon class="hx mid" points="51.4,47.7 51.4,55.5 44.7,59.3 38.0,55.5 38.0,47.7 44.7,43.9"/><polygon class="hx mid" points="43.9,34.8 43.9,42.6 37.2,46.4 30.5,42.6 30.5,34.8 37.2,31.0"/><polygon class="hx mid" points="58.8,60.6 58.8,68.4 52.1,72.2 45.4,68.4 45.4,60.6 52.1,56.8"/><polygon class="hx mid" points="21.6,21.9 21.6,29.7 14.9,33.5 8.2,29.7 8.2,21.9 14.9,18.1"/><polygon class="hx mid" points="36.5,21.9 36.5,29.7 29.8,33.5 23.1,29.7 23.1,21.9 29.8,18.1"/><polygon class="hx off" points="66.3,73.5 66.3,81.3 59.6,85.1 52.9,81.3 52.9,73.5 59.6,69.7"/><polygon class="hx off" points="58.8,34.8 58.8,42.6 52.1,46.4 45.4,42.6 45.4,34.8 52.1,31.0"/><polygon class="hx off" points="66.3,47.7 66.3,55.5 59.6,59.3 52.9,55.5 52.9,47.7 59.6,43.9"/><polygon class="hx off" points="73.7,60.6 73.7,68.4 67.0,72.2 60.3,68.4 60.3,60.6 67.0,56.8"/><polygon class="hx off" points="51.4,21.9 51.4,29.7 44.7,33.5 38.0,29.7 38.0,21.9 44.7,18.1"/><polygon class="hx off" points="29.0,9.0 29.0,16.8 22.3,20.6 15.6,16.8 15.6,9.0 22.3,5.2"/><polygon class="hx off" points="43.9,9.0 43.9,16.8 37.2,20.6 30.5,16.8 30.5,9.0 37.2,5.2"/><polygon class="hx off" points="81.2,73.5 81.2,81.3 74.5,85.1 67.8,81.3 67.8,73.5 74.5,69.7"/><polygon class="hx off" points="73.7,34.8 73.7,42.6 67.0,46.4 60.3,42.6 60.3,34.8 67.0,31.0"/><polygon class="hx off" points="66.3,21.9 66.3,29.7 59.6,33.5 52.9,29.7 52.9,21.9 59.6,18.1"/><polygon class="hx off" points="81.2,47.7 81.2,55.5 74.5,59.3 67.8,55.5 67.8,47.7 74.5,43.9"/><polygon class="hx off" points="88.6,60.6 88.6,68.4 81.9,72.2 75.2,68.4 75.2,60.6 81.9,56.8"/><polygon class="hx off" points="58.8,9.0 58.8,16.8 52.1,20.6 45.4,16.8 45.4,9.0 52.1,5.2"/><polygon class="hx off" points="81.2,21.9 81.2,29.7 74.5,33.5 67.8,29.7 67.8,21.9 74.5,18.1"/><polygon class="hx off" points="88.6,34.8 88.6,42.6 81.9,46.4 75.2,42.6 75.2,34.8 81.9,31.0"/><polygon class="hx off" points="51.4,-3.9 51.4,3.9 44.7,7.7 38.0,3.9 38.0,-3.9 44.7,-7.7"/><polygon class="hx off" points="73.7,9.0 73.7,16.8 67.0,20.6 60.3,16.8 60.3,9.0 67.0,5.2"/><polygon class="hx off" points="96.1,47.7 96.1,55.5 89.4,59.3 82.7,55.5 82.7,47.7 89.4,43.9"/><polygon class="hx off" points="66.3,-3.9 66.3,3.9 59.6,7.7 52.9,3.9 52.9,-3.9 59.6,-7.7"/><polygon class="hx off" points="103.5,60.6 103.5,68.4 96.8,72.2 90.1,68.4 90.1,60.6 96.8,56.8"/><polygon class="hx off" points="96.1,21.9 96.1,29.7 89.4,33.5 82.7,29.7 82.7,21.9 89.4,18.1"/><polygon class="hx off" points="88.6,9.0 88.6,16.8 81.9,20.6 75.2,16.8 75.2,9.0 81.9,5.2"/><polygon class="hx off" points="103.5,34.8 103.5,42.6 96.8,46.4 90.1,42.6 90.1,34.8 96.8,31.0"/><polygon class="hx off" points="111.0,47.7 111.0,55.5 104.3,59.3 97.6,55.5 97.6,47.7 104.3,43.9"/><polygon class="hx off" points="81.2,-3.9 81.2,3.9 74.5,7.7 67.8,3.9 67.8,-3.9 74.5,-7.7"/><polygon class="hx off" points="111.0,21.9 111.0,29.7 104.3,33.5 97.6,29.7 97.6,21.9 104.3,18.1"/><polygon class="hx off" points="103.5,9.0 103.5,16.8 96.8,20.6 90.1,16.8 90.1,9.0 96.8,5.2"/><polygon class="hx off" points="118.4,34.8 118.4,42.6 111.7,46.4 105.0,42.6 105.0,34.8 111.7,31.0"/></svg></div>
-          <div class="terr-num">5,000<small> ha</small></div>
-          <div class="terr-lab">the network’s goal</div>
-        </div>
-        <div class="terr-panel">
-          <div class="terr-when">2040</div>
-          <div class="terr-map"><svg viewBox="-5.0 -13.6 129.2 104.6" role="img" aria-hidden="true"><polygon class="hx core" points="29.0,60.6 29.0,68.4 22.3,72.2 15.6,68.4 15.6,60.6 22.3,56.8"/><polygon class="hx core" points="21.6,47.7 21.6,55.5 14.9,59.3 8.2,55.5 8.2,47.7 14.9,43.9"/><polygon class="hx core" points="36.5,47.7 36.5,55.5 29.8,59.3 23.1,55.5 23.1,47.7 29.8,43.9"/><polygon class="hx mid" points="43.9,60.6 43.9,68.4 37.2,72.2 30.5,68.4 30.5,60.6 37.2,56.8"/><polygon class="hx mid" points="14.2,34.8 14.2,42.6 7.4,46.4 0.7,42.6 0.7,34.8 7.4,31.0"/><polygon class="hx mid" points="29.0,34.8 29.0,42.6 22.3,46.4 15.6,42.6 15.6,34.8 22.3,31.0"/><polygon class="hx mid" points="51.4,73.5 51.4,81.3 44.7,85.1 38.0,81.3 38.0,73.5 44.7,69.7"/><polygon class="hx mid" points="51.4,47.7 51.4,55.5 44.7,59.3 38.0,55.5 38.0,47.7 44.7,43.9"/><polygon class="hx mid" points="43.9,34.8 43.9,42.6 37.2,46.4 30.5,42.6 30.5,34.8 37.2,31.0"/><polygon class="hx mid" points="58.8,60.6 58.8,68.4 52.1,72.2 45.4,68.4 45.4,60.6 52.1,56.8"/><polygon class="hx mid" points="21.6,21.9 21.6,29.7 14.9,33.5 8.2,29.7 8.2,21.9 14.9,18.1"/><polygon class="hx mid" points="36.5,21.9 36.5,29.7 29.8,33.5 23.1,29.7 23.1,21.9 29.8,18.1"/><polygon class="hx new" points="66.3,73.5 66.3,81.3 59.6,85.1 52.9,81.3 52.9,73.5 59.6,69.7"/><polygon class="hx new" points="58.8,34.8 58.8,42.6 52.1,46.4 45.4,42.6 45.4,34.8 52.1,31.0"/><polygon class="hx new" points="66.3,47.7 66.3,55.5 59.6,59.3 52.9,55.5 52.9,47.7 59.6,43.9"/><polygon class="hx new" points="73.7,60.6 73.7,68.4 67.0,72.2 60.3,68.4 60.3,60.6 67.0,56.8"/><polygon class="hx new" points="51.4,21.9 51.4,29.7 44.7,33.5 38.0,29.7 38.0,21.9 44.7,18.1"/><polygon class="hx new" points="29.0,9.0 29.0,16.8 22.3,20.6 15.6,16.8 15.6,9.0 22.3,5.2"/><polygon class="hx new" points="43.9,9.0 43.9,16.8 37.2,20.6 30.5,16.8 30.5,9.0 37.2,5.2"/><polygon class="hx new" points="81.2,73.5 81.2,81.3 74.5,85.1 67.8,81.3 67.8,73.5 74.5,69.7"/><polygon class="hx new" points="73.7,34.8 73.7,42.6 67.0,46.4 60.3,42.6 60.3,34.8 67.0,31.0"/><polygon class="hx new" points="66.3,21.9 66.3,29.7 59.6,33.5 52.9,29.7 52.9,21.9 59.6,18.1"/><polygon class="hx new" points="81.2,47.7 81.2,55.5 74.5,59.3 67.8,55.5 67.8,47.7 74.5,43.9"/><polygon class="hx new" points="88.6,60.6 88.6,68.4 81.9,72.2 75.2,68.4 75.2,60.6 81.9,56.8"/><polygon class="hx new" points="58.8,9.0 58.8,16.8 52.1,20.6 45.4,16.8 45.4,9.0 52.1,5.2"/><polygon class="hx new" points="81.2,21.9 81.2,29.7 74.5,33.5 67.8,29.7 67.8,21.9 74.5,18.1"/><polygon class="hx new" points="88.6,34.8 88.6,42.6 81.9,46.4 75.2,42.6 75.2,34.8 81.9,31.0"/><polygon class="hx new" points="51.4,-3.9 51.4,3.9 44.7,7.7 38.0,3.9 38.0,-3.9 44.7,-7.7"/><polygon class="hx new" points="73.7,9.0 73.7,16.8 67.0,20.6 60.3,16.8 60.3,9.0 67.0,5.2"/><polygon class="hx new" points="96.1,47.7 96.1,55.5 89.4,59.3 82.7,55.5 82.7,47.7 89.4,43.9"/><polygon class="hx new" points="66.3,-3.9 66.3,3.9 59.6,7.7 52.9,3.9 52.9,-3.9 59.6,-7.7"/><polygon class="hx new" points="103.5,60.6 103.5,68.4 96.8,72.2 90.1,68.4 90.1,60.6 96.8,56.8"/><polygon class="hx new" points="96.1,21.9 96.1,29.7 89.4,33.5 82.7,29.7 82.7,21.9 89.4,18.1"/><polygon class="hx new" points="88.6,9.0 88.6,16.8 81.9,20.6 75.2,16.8 75.2,9.0 81.9,5.2"/><polygon class="hx new" points="103.5,34.8 103.5,42.6 96.8,46.4 90.1,42.6 90.1,34.8 96.8,31.0"/><polygon class="hx new" points="111.0,47.7 111.0,55.5 104.3,59.3 97.6,55.5 97.6,47.7 104.3,43.9"/><polygon class="hx new" points="81.2,-3.9 81.2,3.9 74.5,7.7 67.8,3.9 67.8,-3.9 74.5,-7.7"/><polygon class="hx new" points="111.0,21.9 111.0,29.7 104.3,33.5 97.6,29.7 97.6,21.9 104.3,18.1"/><polygon class="hx new" points="103.5,9.0 103.5,16.8 96.8,20.6 90.1,16.8 90.1,9.0 96.8,5.2"/><polygon class="hx new" points="118.4,34.8 118.4,42.6 111.7,46.4 105.0,42.6 105.0,34.8 111.7,31.0"/></svg></div>
-          <div class="terr-num">17,000<small> ha</small></div>
-          <div class="terr-lab">vision · continuous corridor</div>
-        </div>
-      </div>
-      <div class="terr-legend">
-        <span><i style="background:#0F4A5E"></i> today’s parks</span>
-        <span><i style="background:#3E6B4F"></i> expansion · 2030</span>
-        <span><i style="background:#5FA544"></i> vision · 2040</span>
-      </div>
-      <p class="terr-cap">Every protected parcel makes the next one possible — <strong>from today’s parks to a continuous conservation corridor.</strong></p>
-      <p class="terr-foot">Illustrative diagram: the colored area grows in proportion to the 17,000 ha goal.</p>
+<main>
+  <section class="tramo t-160" id="inicio">
+    <div class="pega">
+      <h1>Become the ambassador of a territory protected forever.</h1>
+      <p class="cuerpo">Plots within a network of private conservation parks in Aysén, in Chilean Patagonia. Each park is protected by a Real Right of Conservation, which stays with the land whoever owns it.</p>
+      <p class="enlaces"><a href="#terrenos">Go down to the plots</a><a href="#contacto">Let's talk</a></p>
     </div>
+  </section>
 
-    <div class="cas-strip">
-      <div><span>01</span><h4>The Foundation</h4><p>Your purchase funds the non-profit Foundation that safeguards the Real Right of Conservation. The protection depends on no single owner.</p></div>
-      <div><span>02</span><h4>Territory expansion</h4><p>Every purchase adds new hectares to the network of parks — the 2030 goal is to reach 5,000 ha under stewardship.</p></div>
-      <div><span>03</span><h4>Ecological restoration</h4><p>Reforestation with native species, fencing that protects regeneration, and wildlife monitoring.</p></div>
-      <div><span>04</span><h4>Local community</h4><p>Environmental education and collaboration with Puerto Sánchez and the actors of the Aysén Region.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- LA FUNDACIÓN -->
-<section class="section parks">
-  <div class="inner" style="max-width:840px;">
-    <div class="eyebrow">The Foundation</div>
-    <h2 class="stitle">The one who protects it forever.</h2>
-    <div class="srule"></div>
-    <div class="sbody">
-      <p>The <strong>Parques la Patagonia Foundation</strong> is the non-profit entity that guarantees and safeguards the Real Right of Conservation in perpetuity. It is the ethical center of the project — independent of the commercial arm.</p>
-      <p>Your purchase sustains it; it sustains the territory. The owners’ names will change over the years; the Foundation remains, ensuring that what is protected stays protected forever.</p>
-    </div>
-    <a href="https://parqueslapatagonia.org/" target="_blank" rel="noopener" style="display:inline-block;margin-top:26px;border:1px solid var(--bosque);color:var(--bosque);font-family:var(--it);font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:13px 26px;border-radius:999px;text-decoration:none;">Meet the Foundation →</a>
-  </div>
-</section>
-
-<!-- EMBAJADORES BAND -->
-<div class="gband" style="background-image:url('../assets/Fotos%20Parque%20Terrazas/DJI_20241208112201_0023_D.JPG');">
-  <video class="bandvid lazyvid" muted loop playsinline preload="none" poster="../media/embajadores.jpg"><source data-src="../media/embajadores.mp4" type="video/mp4"></video>
-  <div class="gband-in">
-    <div class="gband-eyebrow">The community of ambassadors</div>
-    <div class="gband-quote">We look for coherence. A small community, bound by values — people who choose to inhabit Patagonia responsibly and care for it for those who come next.</div>
-  </div>
-</div>
-
-<!-- TERRENOS EXPLORER -->
-<section class="section lots" id="terrenos">
-  <div class="wide">
-    <div class="eyebrow">The land</div>
-    <h2 class="stitle">Find your place in the territory.</h2>
-    <div class="srule"></div>
-    <p class="ssub">Each parcel sits in a sector with its own character — views, privacy, proximity to water, forest, access. Fly over the real territory, choose your land, and see it from every angle.</p>
-  </div>
-  <div class="viewer-wrap">
-    <iframe class="viewer-frame" src="../ver-tu-terreno.html" loading="lazy" allowfullscreen title="3D flight — Terrazas del Lago Park land"></iframe>
-    <button class="viewer-expand" onclick="var w=this.closest('.viewer-wrap'); if(w.requestFullscreen){w.requestFullscreen();} else if(w.webkitRequestFullscreen){w.webkitRequestFullscreen();}">⛶ Full screen</button>
-  </div>
-  <div class="wide">
-    <div class="lots-note">The real cadastre of Terrazas del Lago is loaded into the map: fly, explore each parcel and its location within the park. The price and conditions of each parcel are discussed according to its sector — <a href="#contacto" style="color:var(--bosque);font-weight:600;text-decoration:none;border-bottom:1px solid var(--rule);">write to us and we’ll tell you more →</a></div>
-    <div style="display:flex;gap:14px;margin-bottom:40px;flex-wrap:wrap;">
-      <a href="../mapa-terrenos.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--bosque);color:#fff;font-family:var(--it);font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:12px 22px;border-radius:999px;text-decoration:none;">Interactive land map →</a>
-      <a href="../ver-tu-terreno.html" style="display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bosque);color:var(--bosque);font-family:var(--it);font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:12px 22px;border-radius:999px;text-decoration:none;">↗ See your land in 3D</a>
-    </div>
-  </div>
-</section>
-
-<!-- CÓMO SE ENTRA (de-gated) -->
-<section class="section enter" id="financiamiento">
-  <div class="inner">
-    <div class="eyebrow">How to enter</div>
-    <h2 class="stitle">Different ways to make it yours.</h2>
-    <div class="srule"></div>
-    <div class="enter-hook">
-      <h3>«Safeguarding a park shouldn’t require all the capital at once.»</h3>
-      <div class="sub">We offer direct financing, without depending on a bank. Terms are discussed according to the land, the sector, and your situation — tailored to you. Write to us and we’ll build the arrangement that fits you.</div>
-    </div>
-    <div class="enter-ways">
-      <div class="way"><h4>Direct purchase</h4><p>You acquire your land and become an ambassador from day one.</p></div>
-      <div class="way"><h4>Project financing</h4><p>You enter with a down payment and pay in installments, without waiting for a bank’s approval.</p></div>
-      <div class="way"><h4>Turnkey</h4><span style="display:inline-block;margin:1px 0 9px;font-family:var(--it);font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--piedra);background:var(--blanco);border:1px solid var(--rule);padding:3px 9px;border-radius:999px;">Stage 2 · Coming soon</span><p>Your land together with a cabin integrated into the landscape, coordinated with your purchase.</p></div>
-    </div>
-    <a href="#contacto" class="enter-cta">Let’s talk terms →</a>
-  </div>
-</section>
-
-<!-- MOMENTOS -->
-<section class="momentos">
-  <div class="momentos-head"><div class="eyebrow">Moments in the territory</div></div>
-  <div class="momentos-inner">
-    <video class="lazyvid" muted loop playsinline preload="none" poster="../media/reel-valle.jpg"><source data-src="../media/reel-valle.mp4" type="video/mp4"></video>
-    <video class="lazyvid" muted loop playsinline preload="none" poster="../media/reel-bosque.jpg"><source data-src="../media/reel-bosque.mp4" type="video/mp4"></video>
-  </div>
-</section>
-
-<!-- CAMINO -->
-<section class="section camino" id="camino">
-  <div class="camino-bg"></div>
-  <video class="bandvid lazyvid" muted loop playsinline preload="none" poster="../media/camino.jpg"><source data-src="../media/camino.mp4" type="video/mp4"></video>
-  <div class="camino-grad"></div>
-  <div class="inner">
-    <div class="eyebrow">The Ambassador’s Journey</div>
-    <h2 class="stitle">Come and know the land you will protect.</h2>
-    <p>A journey where you stop being a visitor and become an ambassador. It is a real immersion in the territory — and the best way to know whether this place is yours. The trip is the first step of the path. First departures in January 2027.</p>
-    <a href="el-camino-del-embajador.html" style="display:inline-block;margin-top:24px;background:var(--glaciar);color:var(--abisal);font-family:var(--it);font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:13px 26px;border-radius:999px;text-decoration:none;">Discover The Ambassador’s Journey →</a>
-  </div>
-</section>
-
-<!-- ATRACTIVOS CERCANOS -->
-<section class="section atractivos" id="atractivos" style="background:linear-gradient(180deg,#ffffff,#ede6d6);">
-  <div class="wide">
-    <div class="eyebrow">Nearby attractions</div>
-    <h2 class="stitle">Minutes away, a landscape like no other.</h2>
-    <div class="srule"></div>
-    <p class="ssub">Experience the Marble Chapels and their islands, minutes from our parks — with unmatched views of Lago General Carrera, the Sierra del Avellano mountain range, and the imposing Torres del Avellano.</p>
-    <style>
-      .atr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px;}
-      @media(max-width:820px){.atr-grid{grid-template-columns:1fr 1fr;gap:14px;}}
-      @media(max-width:520px){.atr-grid{grid-template-columns:1fr;}}
-      .atr-card{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--abisal);box-shadow:0 10px 30px -14px rgba(15,74,94,.4);outline:none;}
-      .atr-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.22,.61,.36,1);}
-      .atr-card:hover img,.atr-card:focus-within img{transform:scale(1.07);}
-      .atr-cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:34px 18px 15px;display:flex;align-items:center;gap:10px;
-        background:linear-gradient(180deg,rgba(9,34,43,0)0%,rgba(9,34,43,.82)100%);
-        transform:translateY(100%);transition:transform .4s cubic-bezier(.22,.61,.36,1);}
-      .atr-card:hover .atr-cap,.atr-card:focus-within .atr-cap{transform:translateY(0);}
-      .atr-cap::before{content:'';width:22px;height:2px;background:var(--glaciar);flex:none;}
-      .atr-cap b{font-family:var(--fr);font-weight:600;font-size:17px;color:#fff;letter-spacing:-.01em;line-height:1.2;text-shadow:0 1px 8px rgba(0,0,0,.45);}
-      .atr-hint{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:rgba(9,34,43,.5);backdrop-filter:blur(4px);border:1px solid rgba(122,175,194,.5);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;line-height:1;transition:opacity .3s;pointer-events:none;}
-      .atr-card:hover .atr-hint,.atr-card:focus-within .atr-hint{opacity:0;}
-      .atr-foot{font-family:var(--it);font-size:12px;color:var(--piedra);margin-top:20px;font-style:italic;}
-      @media(hover:none){.atr-cap{transform:translateY(0);}.atr-hint{display:none;}}
-      @media(prefers-reduced-motion:reduce){.atr-card img,.atr-cap{transition:none;}}
-    </style>
-    <div class="atr-grid">
-      <figure class="atr-card" tabindex="0" title="Ruta del Mármol"><img src="../assets/atractivos/ruta-del-marmol.jpg" alt="Ruta del Mármol — kayaking among the marble formations of Lago General Carrera" loading="lazy"><span class="atr-hint">+</span><figcaption class="atr-cap"><b>Ruta del Mármol</b></figcaption></figure>
-      <figure class="atr-card" tabindex="0" title="Isla Arrayanes y Domo"><img src="../assets/atractivos/isla-arrayanes-domo.jpg" alt="Isla Arrayanes y Domo — islands and peninsulas over the turquoise waters of Lago General Carrera" loading="lazy"><span class="atr-hint">+</span><figcaption class="atr-cap"><b>Isla Arrayanes y Domo</b></figcaption></figure>
-      <figure class="atr-card" tabindex="0" title="Capillas de Mármol"><img src="../assets/atractivos/capillas-de-marmol.jpg" alt="Capillas de Mármol — marble formation emerging from the lake" loading="lazy"><span class="atr-hint">+</span><figcaption class="atr-cap"><b>Capillas de Mármol</b></figcaption></figure>
-      <figure class="atr-card" tabindex="0" title="Puerto Sánchez"><img src="../assets/atractivos/puerto-sanchez.jpg" alt="Puerto Sánchez — the town waterfront at dusk, on the shore of Lago General Carrera" loading="lazy"><span class="atr-hint">+</span><figcaption class="atr-cap"><b>Puerto Sánchez</b></figcaption></figure>
-      <figure class="atr-card" tabindex="0" title="Cavernas de Mármol"><img src="../assets/atractivos/cavernas-de-marmol.jpg" alt="Cavernas de Mármol — interior of the blue marble caves over the water" loading="lazy"><span class="atr-hint">+</span><figcaption class="atr-cap"><b>Cavernas de Mármol</b></figcaption></figure>
-      <figure class="atr-card" tabindex="0" title="Torres del Avellano"><img src="../assets/atractivos/torres-del-avellano.jpg" alt="Torres del Avellano — granite peaks and glacier of the Sierra del Avellano" loading="lazy"><span class="atr-hint">+</span><figcaption class="atr-cap"><b>Torres del Avellano</b></figcaption></figure>
-    </div>
-    <p class="atr-foot">Hover over each photo to see the attraction. All images are real, captured in the Aysén Region.</p>
-  </div>
-</section>
-
-<!-- LLAVE EN MANO -->
-<section class="section" id="llave-en-mano" style="background:linear-gradient(180deg,#fff,#ede6d6);">
-  <div class="inner">
-    <div class="eyebrow" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">Turnkey <span style="font-family:var(--it);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--piedra);background:var(--hueso);border:1px solid var(--rule);padding:3px 11px;border-radius:999px;">Stage 2 · Coming soon</span></div>
-    <h2 class="stitle">Your land, ready to live in.</h2>
-    <div class="srule"></div>
-    <p class="ssub">For those who want to arrive and stay. You acquire your land together with a cabin designed for the place — low-intervention architecture, integrated into the landscape, built by our team. You choose the land; we make it ready.</p>
-    <figure style="margin:30px 0 0;">
-      <div style="width:100%;aspect-ratio:16/8.3;background-image:url('../assets/renders/refugio-penon.jpg');background-size:cover;background-position:center;border-radius:12px;box-shadow:0 24px 64px rgba(15,74,94,.20);"></div>
-      <figcaption style="text-align:center;font-family:var(--fr);font-style:italic;font-size:13px;color:var(--piedra);margin-top:13px;">Refugio Terrazas · conceptual render of the integrated cabin format</figcaption>
-    </figure>
-    <div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:26px;align-items:center;justify-content:space-between;">
-      <div style="display:flex;gap:30px;flex-wrap:wrap;font-family:var(--it);font-size:13.5px;color:var(--piedra);">
-        <span><b style="color:var(--abisal);font-family:var(--fr);font-size:16px;">Low intervention</b><br>architecture for the place</span>
-        <span><b style="color:var(--abisal);font-family:var(--fr);font-size:16px;">In-house team</b><br>design and construction</span>
-        <span><b style="color:var(--abisal);font-family:var(--fr);font-size:16px;">Coordinated delivery</b><br>with your purchase</span>
+  <section class="tramo t-220" id="lugar">
+    <div class="pega">
+      <h2>Sierra del Avellano</h2>
+      <div class="lado">
+        <p class="cuerpo">The parks are in the district of Río Ibáñez, in Aysén, on Lake General Carrera, around the Sierra and the Torres del Avellano.</p>
+        <p class="cuerpo">Native lenga and ñirre forest, rivers and glacial lagoons, and mountains. Puerto Sánchez is 6 km away, and boats to its marble caves leave from there.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- HACER MÁS · conversación de mayor escala (puerta discreta, mission-framed, sin cifras) -->
-<section class="section masescala" id="hacer-mas">
-  <div class="masescala-bg"></div>
-  <style>
-    .masescala{position:relative;background:var(--abisal);color:#fff;overflow:hidden;}
-    .masescala-bg{position:absolute;inset:0;background-image:url('../assets/atractivos/torres-del-avellano.jpg');background-size:cover;background-position:center;opacity:0.16;}
-    .masescala-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,94,.72)0%,rgba(9,34,43,.94)100%);}
-    .masescala .inner{position:relative;z-index:2;}
-    .masescala .eyebrow{color:var(--glaciar);}
-    .masescala .stitle{color:#fff;}
-    .masescala .srule{background:var(--glaciar);}
-    .masescala .ssub{color:rgba(255,255,255,.82);}
-    .mas-paths{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:34px 0 8px;}
-    @media(max-width:820px){.mas-paths{grid-template-columns:1fr;gap:18px;}}
-    .mas-paths>div{border-top:2px solid var(--glaciar);padding-top:16px;}
-    .mas-paths b{display:block;font-family:var(--fr);font-weight:600;font-size:18px;color:#fff;margin-bottom:7px;}
-    .mas-paths p{font-family:var(--it);font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.72);}
-    .mas-cta{display:inline-flex;align-items:center;gap:9px;margin-top:30px;background:var(--glaciar);color:var(--abisal);font-family:var(--it);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:14px 28px;border-radius:999px;text-decoration:none;transition:background .2s,color .2s;}
-    .mas-cta:hover{background:#fff;color:var(--abisal);}
-    .mas-note{font-family:var(--it);font-size:12px;color:rgba(255,255,255,.5);margin-top:15px;font-style:italic;}
-  </style>
-  <div class="inner">
-    <div class="eyebrow">For those who want to do more</div>
-    <h2 class="stitle">Some want to protect more than one parcel.</h2>
-    <div class="srule"></div>
-    <p class="ssub">The network grows because some choose to go further — to safeguard a larger area, to develop alongside the project, or to join the corridor’s expansion toward the 2040 vision. If that’s you, the conversation is direct and behind closed doors.</p>
-    <div class="mas-paths">
-      <div><b>More territory</b><p>Safeguard a larger area within the network, beyond a single parcel.</p></div>
-      <div><b>Joint development</b><p>Build and bring the place to life alongside the project, in a low-intervention key.</p></div>
-      <div><b>Corridor expansion</b><p>Be part of adding the next parks to the conservation network.</p></div>
+  <section class="tramo t-320" id="red" data-pasos="3">
+    <div class="pega">
+      <div class="cifra" aria-hidden="true">
+        <b class="ahora">17,000<small>ha</small></b>
+        <b>5,000<small>ha</small></b>
+        <b>1,122<small>ha</small></b>
+      </div>
+      <div class="pasos">
+        <p class="ahora"><strong>2040.</strong> The vision: 17,000 ha, one continuous conservation corridor.</p>
+        <p><strong>2030.</strong> The goal for the network: 5,000 ha.</p>
+        <p><strong>Today.</strong> 1,122 ha in three parks, with the Real Right of Conservation registered in two and being registered in the third.</p>
+      </div>
+      <p class="oculto">Today the network adds up to 1,122 ha in three parks. The goal is 5,000 ha by 2030 and the vision for 2040 is 17,000 ha.</p>
     </div>
-    <a href="https://wa.me/34631375263?text=Hi%2C%20I%27m%20interested%20in%20discussing%20a%20larger-scale%20involvement%20in%20Parques%20la%20Patagonia." target="_blank" rel="noopener" class="mas-cta">Let’s talk privately →</a>
-    <p class="mas-note">A direct, confidential conversation. No catalogs or public figures — we talk according to your interest.</p>
-  </div>
-</section>
+  </section>
 
-<!-- PREGUNTAS FRECUENTES (público) -->
-<section class="section faq" id="preguntas" style="background:var(--blanco);">
-  <div class="inner" style="max-width:880px;">
-    <div class="eyebrow">Frequently asked questions</div>
-    <h2 class="stitle">What people ask us most.</h2>
-    <div class="srule"></div>
-    <p class="ssub">Honest questions are welcome — in fact, they’re the sign of a good ambassador. Here are the most common ones; the rest we discuss directly.</p>
-    <style>
-      .faq-list{margin-top:8px;border-top:1px solid var(--rule);}
-      .faq-item{border-bottom:1px solid var(--rule);}
-      .faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:16px;padding:22px 4px;font-family:var(--fr);font-weight:600;font-size:clamp(17px,2vw,20px);color:var(--abisal);line-height:1.32;transition:color .2s;}
-      .faq-item summary::-webkit-details-marker{display:none;}
-      .faq-item summary:hover{color:var(--bosque);}
-      .faq-item[open] summary{color:var(--bosque);}
-      .faq-q{flex:1;}
-      .faq-ic{flex:none;width:20px;height:20px;margin-top:5px;position:relative;}
-      .faq-ic::before,.faq-ic::after{content:'';position:absolute;background:var(--helecho);border-radius:2px;}
-      .faq-ic::before{left:0;top:9px;width:20px;height:2px;}
-      .faq-ic::after{left:9px;top:0;width:2px;height:20px;transition:transform .3s ease;}
-      .faq-item[open] .faq-ic::after{transform:scaleY(0);}
-      .faq-a{padding:0 44px 26px 4px;font-family:var(--it);font-size:15px;line-height:1.72;color:var(--ink-soft);}
-      .faq-a strong{color:var(--abisal);font-weight:600;}
-      .faq-a p+p{margin-top:12px;}
-      .faq-more{font-family:var(--it);font-size:14.5px;color:var(--ink-soft);margin-top:34px;}
-      .faq-more a{color:var(--bosque);font-weight:600;text-decoration:none;border-bottom:1px solid var(--rule);}
-      @media(prefers-reduced-motion:reduce){.faq-ic::after{transition:none;}}
-    </style>
-    <div class="faq-list">
-
-      <details class="faq-item">
-        <summary><span class="faq-q">If one day I want to sell my land, can I? To whom?</span><span class="faq-ic"></span></summary>
-        <div class="faq-a"><p>Yes. The land is yours, with title deed, and transfers like any property in Chile — no minimum holding period: you sell whenever you want. What travels with it is the conservation commitment, because the <strong>Real Right of Conservation is bound to the land, not to the person</strong>: whoever buys from you receives the land with the same protection rules. Your natural buyer is someone who values exactly that — surroundings that will remain intact.</p></div>
-      </details>
-
-      <details class="faq-item">
-        <summary><span class="faq-q">Do my children inherit the land?</span><span class="faq-ic"></span></summary>
-        <div class="faq-a"><p>Yes. The land is inherited like any property in Chile: it enters your estate and passes to your heirs according to your will or the law. They receive it with the <strong>Real Right of Conservation built in</strong> — the same conditions you accepted when you entered. For many families that’s exactly the point: you don’t just leave an asset, you leave a protected territory that will still stand for the next generation.</p></div>
-      </details>
-
-      <details class="faq-item">
-        <summary><span class="faq-q">Is there signal and internet in the territory?</span><span class="faq-ic"></span></summary>
-        <div class="faq-a"><p>Yes. The land has <strong>Starlink connectivity</strong>, which completely changed what it means to live in deep Patagonia: today you can work, communicate, and stay connected without giving up the silence and isolation of the place.</p></div>
-      </details>
-
-      <details class="faq-item">
-        <summary><span class="faq-q">How do power and water arrive?</span><span class="faq-ic"></span></summary>
-        <div class="faq-a"><p>With <strong>solar power and spring water</strong>. The land is set up to run autonomously, with no power lines crossing the landscape and no dependence on distant grids. Living lightly on the land is part of the design, not a limitation — the base infrastructure for living is solved.</p></div>
-      </details>
-
-      <details class="faq-item">
-        <summary><span class="faq-q">There are other projects that also sell land with conservation in Aysén. How are you different?</span><span class="faq-ic"></span></summary>
-        <div class="faq-a"><p>We know them and we’re glad they exist — the more protected land in Aysén, the better for everyone. The difference is in the <strong>architecture</strong>. In most models, the same commercial entity that sells also manages the conservation promise. We separate the roles into three: an <strong>independent, non-profit Foundation</strong> that safeguards the Real Right of Conservation, a community of ambassadors who are the owners, and the commercial arm that funds the model. The protection doesn’t depend on our goodwill — it is legally bound, with a guarantor that sells nothing.</p></div>
-      </details>
-
-      <details class="faq-item">
-        <summary><span class="faq-q">If you care so much about conservation, why not donate the land to the State or to CONAF?</span><span class="faq-ic"></span></summary>
-        <div class="faq-a">
-          <p><strong>The practical:</strong> the State doesn’t have the capacity to receive, fund, and care for every valuable piece of Aysén — the national parks already operate on tight budgets, and private conservation exists to complement, not to replace.</p>
-          <p><strong>The economic:</strong> donating the land doesn’t protect it; protecting it costs money every year, forever, and someone has to fund it. Our model makes that protection self-financing, instead of depending on subsidies or philanthropy.</p>
-          <p><strong>And what we truly believe:</strong> conservation works better with a community that lives on and cares for the territory than with a «no trespassing» sign and no one around.</p>
+  <div id="parques">
+  <section class="tramo t-240 parque" id="avellano">
+    <div class="pega">
+      <p class="num" aria-hidden="true">704<small>ha</small></p>
+      <div></div>
+      <div class="ficha">
+        <div>
+          <h2>La Ponderosa del Avellano</h2>
+          <p class="estado"><i class="va"></i>704 ha · Real Right of Conservation being registered</p>
         </div>
-      </details>
-
-      <details class="faq-item">
-        <summary><span class="faq-q">How does sponsoring a m² work? Does it go under my name?</span><span class="faq-ic"></span></summary>
-        <div class="faq-a"><p>Sponsoring a m² is a <strong>donation to the Foundation</strong>, not a land purchase — and we always say so upfront. In Chile the law does not allow titling such small areas of rural land (the legal minimum to register is half a hectare), so no one can put a square meter under your name in the Real Estate Registry. What does happen: your contribution goes to the Foundation that safeguards the park’s protection in perpetuity, and you receive a certificate with the <strong>coordinates of your m²</strong>, visible on the park map, plus your place in the community of ambassadors. The meter is not yours on paper; the protection it funds is real and bound to the land forever.</p></div>
-      </details>
-
+        <div></div>
+        <p class="cuerpo">In the Avellanos valley, where the arrieros still move their animals with the seasons. The Sierra del Avellano is land of high ecological value, home to huemul, puma and pudú.</p>
+      </div>
     </div>
-    <p class="faq-more">Have a question that isn’t here? <a href="#contacto">Write to us and we’ll answer you directly →</a></p>
-  </div>
-</section>
+  </section>
 
-<!-- CONTACTO -->
-<section class="contacto" id="contacto">
-  <div class="inner">
-    <div class="eyebrow" style="color:var(--helecho);">Let’s talk</div>
-    <h2>An invitation to become the guardian of one of the most extraordinary territories on the planet.</h2>
-    <p>Leave us your email and we’ll tell you more — which sector fits you and how to enter.</p>
-    <form class="lead" data-lead="contacto" onsubmit="return submitLead(event,this)" style="margin-top:28px;">
-      <input type="email" name="email" required placeholder="tu@email.com" aria-label="Tu email">
-      <input type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
-      <button type="submit">I want to know more</button>
-    </form>
-    <div class="lead-ok" hidden>Thank you — we’ll be in touch soon. ✦</div>
-    <div class="contact-alt">
-      <a href="https://wa.me/34631375263" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="mailto:contacto@parqueslapatagonia.cl">contacto@parqueslapatagonia.cl</a>
-      <a href="https://instagram.com/parqueslapatagonia" target="_blank" rel="noopener">Instagram</a>
+  <section class="tramo t-240 parque" id="muller">
+    <div class="pega">
+      <p class="num" aria-hidden="true">270<small>ha</small></p>
+      <div></div>
+      <div class="ficha">
+        <div>
+          <h2>Glaciares del Río Müller</h2>
+          <p class="estado"><i></i>270 ha · Real Right of Conservation registered</p>
+        </div>
+        <div></div>
+        <p class="cuerpo">The park where the project began, in 2019: lenga forest and lagoons of glacial origin.</p>
+      </div>
     </div>
+  </section>
+
+  <section class="tramo t-240 parque" id="terrazas">
+    <div class="pega">
+      <p class="num" aria-hidden="true">148<small>ha</small></p>
+      <div></div>
+      <div class="ficha">
+        <div>
+          <h2>Terrazas del Lago</h2>
+          <p class="estado"><i></i>148 ha · Real Right of Conservation registered</p>
+        </div>
+        <div></div>
+        <p class="cuerpo">Natural terraces above Lake General Carrera, open to the lake and the mountains. This is the park where plots are available today.</p>
+      </div>
+    </div>
+  </section>
   </div>
-</section>
+
+  <section class="tramo t-260" id="garantia">
+    <div class="pega">
+      <p class="ley">Chilean Law 20.930 · Real Right of Conservation</p>
+      <h2>The protection is registered on the land.</h2>
+      <p class="cuerpo">The Real Right of Conservation sets permanent conservation conditions on the land, whoever owns it. It is registered with the Real Estate Registrar (Conservador de Bienes Raíces) and stays with the plot forever.</p>
+      <div class="reglas">
+        <div>
+          <h3>What an ambassador can do</h3>
+          <ul>
+            <li>Live on their plot, in a home that fits the landscape.</li>
+            <li>Walk the trails and the whole park.</li>
+            <li>Build with a light footprint.</li>
+            <li>Sell or pass on their plot. The real right passes to the new owner.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What is not allowed</h3>
+          <ul>
+            <li>Logging or extracting resources.</li>
+            <li>Buildings that alter the landscape.</li>
+            <li>Activities that harm native plants and wildlife.</li>
+            <li>Subdividing the plot.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tramo t-220" id="quien">
+    <div class="pega">
+      <div class="intro">
+        <h2>Who does what.</h2>
+        <p class="cuerpo">Each park has a few plots to live on and the rest is conserved. Three parties with separate roles make it work, so the protection does not depend on whoever sells.</p>
+      </div>
+      <ul class="papeles">
+        <li><strong>The Foundation safeguards.</strong><span>Fundación Parques la Patagonia holds the Real Right of Conservation in perpetuity. It is a non-profit and takes no part in the sale of the plots. <a href="https://parqueslapatagonia.org/" target="_blank" rel="noopener">About the Foundation (in Spanish) ↗</a></span></li>
+        <li><strong>The ambassadors own the land.</strong><span>A small community that lives in the territory and looks after it.</span></li>
+        <li><strong>The commercial arm sells.</strong><span>The plots are bought from Inversiones Parques de la Patagonia SpA. The Foundation stays outside the sale and outside that money.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tramo t-280" id="terrenos">
+    <div class="pega">
+      <div class="lado">
+        <h2>Terrazas del Lago, plot by plot.</h2>
+        <p class="cuerpo">The real plan of the 147.94 ha property: the plots, almost all of them half a hectare, the access road and the easements. The numbers mark where each photo of the 8 December 2024 flight was taken.</p>
+        <p class="cuerpo">Price and terms for each plot depend on the area, and we talk them through. <a href="#contacto">Write to us</a>.</p>
+        <p class="leyenda" aria-hidden="true"><span class="l-lote">Plot</span><span class="l-acceso">Access road</span><span class="l-foto">Where the photo was taken</span></p>
+        <p class="pista">Hover over a number to see its photo. Pick a plot and the 3D flight goes down to it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="vuelo3d" aria-labelledby="t-vuelo">
+    <div class="cabeza">
+      <h2 id="t-vuelo">Fly over the land.</h2>
+      <p class="cuerpo">The real terrain of the park with the plots on it. Pick one on the plan and the flight goes to it, or move around the terrain to see it from every angle.</p>
+    </div>
+    <div class="marco3d" id="marco3d">
+      <iframe id="iframe3d" title="3D flight over the terrain of Terrazas del Lago" loading="lazy" data-src="../vuelo.html"></iframe>
+      <button class="escudo" id="escudo" type="button"><span>Tap to move the flight</span></button>
+    </div>
+    <p class="credito">Terrain: Terrarium open data (Amazon Web Services). Imagery: Esri World Imagery. <a href="../vuelo.html" target="_blank" rel="noopener">Open full screen ↗</a></p>
+  </section>
+
+  <section id="entrar" aria-labelledby="t-entrar">
+    <div class="cabeza">
+      <h2 id="t-entrar">Two ways in.</h2>
+      <p class="cuerpo">There is direct financing, without going through a bank. Terms depend on the plot, the area and your situation, and we talk them through.</p>
+    </div>
+    <ol class="formas">
+      <li><h3>Direct purchase</h3><p>You buy your plot and you are an ambassador from day one.</p></li>
+      <li><h3>Project financing</h3><p>You pay a down payment and the rest in instalments, without waiting for a bank's approval.</p></li>
+    </ol>
+    <p class="enlaces"><a href="#contacto">Let's talk about terms</a></p>
+  </section>
+
+  <section class="tramo t-320" id="camino">
+    <div class="pega">
+      <div class="izq">
+        <p class="dias" aria-hidden="true">6<small>days</small></p>
+        <h2>The Ambassador's Journey</h2>
+      </div>
+      <div class="hueco"></div>
+      <div class="der">
+        <p class="cuerpo">Before you decide, come and see it. A six-day journey through the territory, to get to know the land before you commit to it. The first departures are in January 2027.</p>
+        <p class="enlaces"><a href="https://camino.patagoniambassadors.com" target="_blank" rel="noopener">See the Journey (in Spanish) ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tramo t-200" id="contacto">
+    <div class="pega">
+      <h2>Let's talk.</h2>
+      <p class="cuerpo" style="margin-top:20px">Write to us and we will tell you which area fits what you are looking for, and how to come in.</p>
+      <div class="canales">
+        <a href="https://wa.me/34631375263" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:contacto@parqueslapatagonia.cl">contacto@parqueslapatagonia.cl</a>
+        <a href="https://instagram.com/parqueslapatagonia" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <strong>Parques la Patagonia</strong> · Región de Aysén · Chile<br>
-  A network of private conservation parks protected by the Real Right of Conservation<br>
-  <div class="foot-links">
-    <a href="https://parqueslapatagonia.org/" target="_blank" rel="noopener">The Foundation</a>
-    <a href="#terrenos">The land</a>
-    <a href="#atractivos">Nearby attractions</a>
-    <a href="#preguntas">FAQ</a>
-    <a href="#hacer-mas">Larger scale</a>
-    <a href="#contacto">Let’s talk</a>
+  <img src="../assets/inicio/parques-logo.png" alt="Parques la Patagonia" width="520" height="244" loading="lazy">
+  <div>
+    <p>Parques la Patagonia · Aysén Region, Chile. A network of private conservation parks protected by a Real Right of Conservation.</p>
+    <p style="margin-top:12px;opacity:.8">The photos: drone flight over Terrazas del Lago, 8 December 2024; Glaciares del Río Müller, 6 December 2024; Avellano valley, March 2025. The Journey video: footage shot in the Río Müller valley, edited in September 2024. The captions give the date, time and place each file recorded.</p>
   </div>
-  <span style="opacity:0.6;font-size:11px;display:block;margin-top:14px;">All images are real, captured on location — no AI.</span>
+  <nav aria-label="More">
+    <a href="https://parqueslapatagonia.org/" target="_blank" rel="noopener">The Foundation ↗</a>
+    <a href="#terrenos">The plots</a>
+    <a href="#contacto">Let's talk</a>
+    <a href="../" lang="es" hreflang="es">Español</a>
+  </nav>
 </footer>
 
 <script>
-  const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 60);
-  window.addEventListener('scroll', onScroll); onScroll();
-  // lead capture → ARRAI survey engine (CF Worker + D1). Leads land under survey_id 'parques-comercial-leads'.
-  const LEAD_ENDPOINT = "https://arrai-survey-engine.fuenzalidasantos.workers.dev/api/surveys/parques-comercial-leads/responses";
-  function submitLead(e, form){
-    e.preventDefault();
-    var email=form.email.value.trim();
-    var hp=(form.website_url&&form.website_url.value)||'';
-    var cta=form.getAttribute('data-lead')||'';
-    var ok=form.parentElement.querySelector('.lead-ok');
-    var finish=function(){ form.style.display='none'; if(ok) ok.hidden=false; };
-    if(LEAD_ENDPOINT){ fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({language:'en',email:email,website_url:hp,answers:{source:'sitio-comercial-v2-en',cta:cta,page:location.pathname,ts:new Date().toISOString()}})}).then(finish).catch(finish); }
-    else { finish(); }
-    return false;
+(() => {
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const suave = t => t * t * (3 - 2 * t);
+const tramo = (a, b, v) => clamp((v - a) / (b - a), 0, 1);
+
+const capas = [...document.querySelectorAll('#escena .capa')].map(el => {
+  const z = (el.dataset.zoom || '1 1').split(' ').map(Number);
+  return { el, sec: document.getElementById(el.dataset.tramo), entra: el.dataset.entra, z0: z[0], z1: z[1],
+    marco: el.querySelector('.marco'), mueve: el.querySelector('.mueve'), fondo: el.querySelector('.fondo'),
+    medios: [...el.querySelectorAll('[data-src]')], cargada: false, top: 0, h: 0 };
+});
+capas.forEach(c => { if (c.mueve) c.mueve.style.transformOrigin = c.el.dataset.foco || '50% 50%'; });
+
+const hSup = document.querySelector('#hud .sup');
+const hud = document.getElementById('hud'), hHora = hud.querySelector('.hora'), hDatos = hud.querySelector('.datos'), hLugar = hud.querySelector('.lugar');
+const alti = document.getElementById('altimetro'), aguja = alti.querySelector('.aguja'), aHa = alti.querySelector('.ha'), aQue = alti.querySelector('.que');
+const red = document.getElementById('red'), cifras = [...red.querySelectorAll('.cifra b')], pasos = [...red.querySelectorAll('.pasos p')];
+const HA_RED = [['17,000 ha', 'the 2040 vision'], ['5,000 ha', 'the 2030 goal'], ['1,122 ha', 'today, three parks']];
+const opacos = ['vuelo3d', 'entrar'].map(id => document.getElementById(id));
+const pie = document.querySelector('footer');
+const largos = [...document.querySelectorAll('.tramo .pega > *:not(.hueco)')];
+
+let vh = innerHeight, vw = innerWidth, docH = 1, pasoRed = 0, lecturaFija = null, ultimoHud = '';
+function medir() {
+  vh = innerHeight; vw = innerWidth; docH = document.documentElement.scrollHeight;
+  capas.forEach(c => { const r = c.sec.getBoundingClientRect(); c.top = r.top + scrollY; c.h = c.sec.offsetHeight; });
+}
+
+function cargar(c) {
+  if (c.cargada) return; c.cargada = true;
+  c.medios.forEach(m => { m.src = (innerWidth < 760 && m.dataset.srcMovil) || m.dataset.src; if (m.tagName === 'VIDEO') m.load(); });
+}
+
+function ventana(c, e, t, fija) {
+  // una ventana vertical que sube desde abajo, se queda en el centro y después se abre a toda la pantalla
+  const movil = vw < 760;
+  const H = movil ? Math.min(vh * .62, vw * 1.35) : Math.min(vh * .7, 700);
+  const W = movil ? Math.min(vw * .66, H * .72) : Math.min(vw * .3, H * .7);
+  const cy = movil ? vh * .44 : vh * .54;
+  let top = lerp(vh + 40, cy - H / 2, suave(e));
+  const o = fija ? 0 : (quieto ? (t > .55 ? 1 : 0) : suave(tramo(.42, .86, t)));
+  const x0 = (vw - W) / 2, y0 = top, x1 = x0 + W, y1 = top + H;
+  const L = lerp(x0, 0, o), T = lerp(y0, 0, o), R = lerp(x1, vw, o), B = lerp(y1, vh, o);
+  c.marco.style.clipPath = `inset(${T.toFixed(1)}px ${(vw - R).toFixed(1)}px ${(vh - B).toFixed(1)}px ${L.toFixed(1)}px)`;
+  if (c.fondo) c.fondo.style.opacity = (fija ? 1 : .74 * e * (1 - o)).toFixed(3);
+  return o;
+}
+
+let pendiente = false;
+function pintar() {
+  pendiente = false;
+  const y = scrollY;
+  const estado = capas.map(c => {
+    const e = clamp((y - (c.top - vh)) / vh, 0, 1);           // entrada: el tramo sube desde abajo de la pantalla
+    const t = (y - c.top) / Math.max(c.h - vh, 1);           // avance dentro del tramo
+    return { e, t };
+  });
+  // ¿qué capa ya tapa entera a las de abajo?
+  let base = 0;
+  capas.forEach((c, k) => {
+    const { e, t } = estado[k];
+    let tapa = false;
+    if (c.entra === 'base' || c.entra === 'ventana-fija') tapa = e > 0;
+    else if (c.entra === 'zoom') tapa = e >= 1;
+    else if (c.entra === 'ventana') tapa = (quieto ? t > .55 : t >= .86);
+    else if (c.entra === 'plano') tapa = t > 1.05;
+    if (tapa) base = k;
+  });
+  let activa = 0;
+  capas.forEach((c, k) => {
+    const { e, t } = estado[k];
+    const vista = k >= base && (k === 0 || e > 0);
+    if (k <= base + 2 && e > 0 || Math.abs(y - c.top) < vh * 2) cargar(c);
+    c.el.classList.toggle('vista', vista);
+    if (!vista) { c.medios.forEach(m => m.tagName === 'VIDEO' && !m.paused && m.pause()); return; }
+    if (e >= .5 || k === 0) activa = k;
+    // el empuje hacia adelante: la cámara baja mientras dura el tramo y sigue un poco al entrar el siguiente
+    if (c.mueve && !quieto) {
+      const s = lerp(c.z0, c.z1, clamp(t, -0.15, 1.35));
+      c.mueve.style.transform = `scale(${s.toFixed(4)})`;
+    }
+    if (c.entra === 'zoom') {
+      c.el.style.opacity = quieto ? (e > .5 ? 1 : 0) : Math.pow(e, 1.4).toFixed(3);
+    } else if (c.entra === 'ventana') {
+      ventana(c, e, t, false);
+    } else if (c.entra === 'ventana-fija') {
+      camino(c, e, t);
+    } else if (c.entra === 'plano') {
+      plano(c, e, t);
+    }
+  });
+  capas.forEach((c, k) => c.el.classList.toggle('activa', k === activa));
+
+  // la red: el número baja de la visión a hoy
+  const tr = estado[capas.findIndex(c => c.sec === red)].t;
+  const p = tr < .36 ? 0 : tr < .68 ? 1 : 2;
+  if (p !== pasoRed) {
+    pasoRed = p;
+    cifras.forEach((b, i) => { b.classList.toggle('ahora', i === p); b.classList.toggle('antes', i < p); });
+    pasos.forEach((q, i) => q.classList.toggle('ahora', i === p));
   }
-  // lazy videos — load + play only when near the viewport
-  var lv=document.querySelectorAll('video.lazyvid');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
-      if(e.isIntersecting){var s=v.querySelector('source[data-src]'); if(s&&!s.src){s.src=s.getAttribute('data-src'); v.load();} v.play().catch(function(){});}
-      else { v.pause(); }
-    });},{rootMargin:'250px'});
-    lv.forEach(function(v){io.observe(v);});
-  } else { lv.forEach(function(v){var s=v.querySelector('source[data-src]'); if(s){s.src=s.getAttribute('data-src'); v.load(); v.play().catch(function(){});}}); }
+
+  // el instrumento
+  const c = capas[activa];
+  let fuente = c.el, ha = c.el.dataset.ha, que = c.el.dataset.que;
+  if (c.sec === red) { ha = HA_RED[pasoRed][0]; que = HA_RED[pasoRed][1]; }
+  if (c.entra === 'ventana-fija') fuente = c.medios[videoCamino] || fuente;
+  if (lecturaFija) { fuente = lecturaFija.fuente || fuente; if (lecturaFija.ha) { ha = lecturaFija.ha; que = lecturaFija.que; } }
+  const d = fuente.dataset;
+  const clave = [d.hora, d.dia, d.coord, d.lugar, ha, que].join('|');
+  if (clave !== ultimoHud) {
+    ultimoHud = clave;
+    hHora.textContent = '';
+    hDatos.textContent = [[d.dia, d.hora].filter(Boolean).join(', '), d.coord].filter(Boolean).join(' · ');
+    hLugar.textContent = d.lugar || '';
+    aHa.textContent = ha || ''; aQue.textContent = que || '';
+    hSup.textContent = ha || '';
+  }
+  const prog = clamp(y / Math.max(docH - vh, 1), 0, 1);
+  aguja.style.transform = `translateY(${(prog * alti.offsetHeight).toFixed(1)}px)`;
+
+  // las secciones opacas: sin pie de foto encima
+  const mitad = vh * .5;
+  const sobre = el => { const r = el.getBoundingClientRect(); return r.top < mitad && r.bottom > mitad; };
+  const claro = sobre(opacos[1]) || pie.getBoundingClientRect().top < vh * .6;
+  document.body.classList.toggle('claro', claro);
+  // el texto que sube no se pisa con el pie de foto: mientras pasa por abajo, el pie se aparta
+  let tapaPie = false;
+  const zona = vw < 760 ? 104 : 96;
+  largos.forEach(el => { const r = el.getBoundingClientRect(); if (r.height && r.top < vh - 14 && r.bottom > vh - zona) tapaPie = true; });
+  document.body.classList.toggle('sin-hud', sobre(opacos[0]) || claro || tapaPie);
+}
+
+// el Camino: una ventana vertical fija con el video de la portada de la web de reservas
+let videoCamino = 0;
+const hueco = document.querySelector('#camino .hueco');
+function camino(c, e, t) {
+  const movil = vw < 760;
+  if (movil) {
+    const top = lerp(vh, 0, suave(e));
+    c.marco.style.clipPath = `inset(${top.toFixed(1)}px 0 0 0)`;
+  } else {
+    const H = Math.min(vh * .78, vw * .25 * 16 / 9), W = H * 9 / 16;
+    const crece = quieto ? 1 : lerp(.92, 1.04, clamp(t, 0, 1));
+    const hr = hueco.getBoundingClientRect(), cx = hr.width ? hr.left + hr.width / 2 : vw / 2;
+    const top = lerp(vh + 30, vh / 2 - H * crece / 2, suave(e));
+    const x0 = cx - W * crece / 2, x1 = vw - (cx + W * crece / 2);
+    c.marco.style.clipPath = `inset(${top.toFixed(1)}px ${x1.toFixed(1)}px ${(vh - top - H * crece).toFixed(1)}px ${x0.toFixed(1)}px)`;
+  }
+  const n = c.medios.length, i = Math.min(n - 1, Math.floor(clamp(t, 0, .999) * n));
+  if (i !== videoCamino || !c.medios[i].classList.contains('va')) {
+    videoCamino = i;
+    c.medios.forEach((v, k) => { v.classList.toggle('va', k === i); if (k !== i && !v.paused) v.pause(); });
+  }
+  const v = c.medios[i];
+  if (!quieto && e > 0 && v.paused && v.readyState >= 2) v.play().catch(() => {});
+}
+
+// el plano: la noche baja sobre la última foto y el predio se dibuja
+let svgListo = false;
+function plano(c, e, t) {
+  c.fondo.style.opacity = (.8 * suave(e)).toFixed(3);
+  const lam = document.getElementById('lamina');
+  lam.style.opacity = suave(tramo(.35, 1, e)).toFixed(3);
+  const dib = quieto ? 1 : suave(tramo(-.25, .3, t));
+  lam.style.setProperty('--d', dib.toFixed(3));
+  if (!svgListo && e > 0) cargarPlano();
+}
+
+let pidiendo = false;
+function cargarPlano() {
+  if (pidiendo) return; pidiendo = true;
+  fetch('../assets/inicio/plano-terrazas.svg').then(r => r.text()).then(txt => {
+    const lam = document.getElementById('lamina');
+    lam.innerHTML = txt;
+    lam.querySelectorAll('.predio, .lote').forEach(p => p.setAttribute('pathLength', '1'));
+    svgListo = true;
+    prepararPlano(lam);
+    pedir();
+  }).catch(() => { pidiendo = false; });
+}
+
+const VUELO = {
+  '01': ['11:15', '46.5909° S, 72.5192° W'], '02': ['11:16', '46.5909° S, 72.5192° W'], '03': ['11:22', '46.5957° S, 72.5210° W'],
+  '04': ['11:23', '46.6061° S, 72.5198° W'], '05': ['11:25', '46.6057° S, 72.5239° W'], '06': ['17:05', '46.5878° S, 72.5180° W'],
+  '07': ['17:07', '46.5928° S, 72.5199° W'], '08': ['17:13', '46.5749° S, 72.5153° W'], '09': ['17:15', '46.5795° S, 72.5161° W'],
+  '10': ['17:19', '46.5814° S, 72.5164° W'], '11': ['17:26', '46.5787° S, 72.5091° W'], '12': ['17:28', '46.5837° S, 72.5041° W'],
+  '13': ['17:30', '46.5853° S, 72.5164° W']
+};
+function prepararPlano(lam) {
+  const desde = document.getElementById('desde');
+  const falsa = document.createElement('i');
+  lam.querySelectorAll('.punto').forEach(g => {
+    const n = g.dataset.n.split(' ')[0].padStart(2, '0');
+    const [hora, coord] = VUELO[n];
+    const fuera = (g.querySelector('title') || {}).textContent || '';
+    const encender = () => {
+      g.classList.add('activo');
+      desde.style.backgroundImage = `url(../assets/inicio/img/vuelo-${n}.jpg)`;
+      desde.setAttribute('aria-label', `Photo ${+n} of the flight over Terrazas del Lago`);
+      desde.classList.add('ver');
+      falsa.dataset.hora = hora; falsa.dataset.dia = '8 Dec 2024'; falsa.dataset.coord = coord;
+      falsa.dataset.lugar = `Photo ${+n} of the flight over Terrazas del Lago` + (/fuera/.test(fuera) ? ', taken outside the property' : '');
+      lecturaFija = { fuente: falsa }; pedir();
+    };
+    const apagar = () => { g.classList.remove('activo'); desde.classList.remove('ver'); lecturaFija = null; pedir(); };
+    g.addEventListener('mouseenter', encender); g.addEventListener('focus', encender);
+    g.addEventListener('mouseleave', apagar); g.addEventListener('blur', apagar);
+    g.addEventListener('click', encender);
+  });
+  lam.querySelectorAll('.lote[data-lote]').forEach(l => {
+    const tit = (l.querySelector('title') || {}).textContent || `Terreno ${l.dataset.lote}`;
+    let [nombre, sup] = tit.split(' · ');
+    nombre = (nombre || '').replace(/^Terreno/, 'Plot'); sup = (sup || '').replace(/(\d),(\d)/g, '$1.$2');
+    l.addEventListener('mouseenter', () => { lecturaFija = { ha: sup || '', que: nombre }; pedir(); });
+    l.addEventListener('mouseleave', () => { lecturaFija = null; pedir(); });
+    l.addEventListener('click', () => {
+      lam.querySelectorAll('.lote.elegido').forEach(o => o.classList.remove('elegido'));
+      l.classList.add('elegido');
+      volarA(l.dataset.lote);
+    });
+  });
+}
+
+// el vuelo 3D: se carga al acercarse, y no se roba la rueda hasta que lo tocas
+const marco3d = document.getElementById('marco3d'), iframe = document.getElementById('iframe3d');
+function volarA(n) {
+  iframe.src = '../vuelo.html?terreno=' + encodeURIComponent(n);
+  marco3d.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'center' });
+}
+document.getElementById('escudo').addEventListener('click', () => marco3d.classList.add('libre'));
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting && !iframe.getAttribute('src')) iframe.src = iframe.dataset.src;
+    if (!en.isIntersecting) marco3d.classList.remove('libre');
+  }), { rootMargin: '60% 0px' }).observe(marco3d);
+} else iframe.src = iframe.dataset.src;
+
+
+function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } }
+addEventListener('scroll', pedir, { passive: true });
+addEventListener('resize', () => { medir(); pedir(); });
+addEventListener('load', () => { medir(); pedir(); });
+document.fonts && document.fonts.ready.then(() => { medir(); pedir(); });
+medir(); cargar(capas[0]); cargar(capas[1]); pintar();
+})();
 </script>
 </body>
 </html>

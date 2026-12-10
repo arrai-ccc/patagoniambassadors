@@ -44,7 +44,13 @@ img,video{display:block}
 .barra nav a{opacity:.86}
 .barra nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .barra nav .fuerte{opacity:1;font-weight:600}
-body.claro .barra{color:var(--tinta)}
+/* un fondo detrás de la barra que sólo aparece mientras pasa texto por debajo (Felipe, 8-dic: en el teléfono los
+   enlaces del contacto pasaban bajo la barra). El resto del tiempo la barra sigue sin fondo. */
+.barra::before{content:"";position:absolute;inset:0 0 -28px 0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:linear-gradient(to bottom,rgba(6,32,42,.94) 0%,rgba(6,32,42,.86) 60%,rgba(6,32,42,0) 100%)}
+body.tapa-barra .barra::before{opacity:1}
+body.bajo-claro .barra{color:var(--tinta)}
+body.bajo-claro .barra::before{background:linear-gradient(to bottom,rgba(247,246,242,.97) 0%,rgba(247,246,242,.9) 60%,rgba(247,246,242,0) 100%)}
 
 /* ───────── la escena: un solo plano fijo que baja ───────── */
 #escena{position:fixed;inset:0;height:100lvh;z-index:0;overflow:hidden;background:var(--noche)}
@@ -101,6 +107,10 @@ body.claro .barra{color:var(--tinta)}
 .capa.camino .fondo{opacity:1}
 .capa.camino video{position:absolute;inset:0;opacity:0}
 .capa.camino video.va{opacity:1}
+/* el video del Camino se apoya en su borde de abajo, donde está la gente. En escritorio los textos van sobre la noche,
+   fuera de la ventana, y el velo sólo oscurecía a la gente; en el teléfono el video acaba donde empieza el texto */
+.capa.camino video{object-position:50% 100%}
+.capa.camino .velo.abajo{display:none}
 
 /* ───────── el instrumento: hora, lugar y superficie ───────── */
 #hud{position:fixed;left:var(--margen);bottom:22px;z-index:20;pointer-events:none;max-width:min(520px,62vw);transition:opacity .35s}
@@ -280,7 +290,7 @@ footer nav a{text-decoration:none;border-bottom:1px solid currentColor;align-sel
   #hud .sup{display:inline}
   #hud .datos,#hud .lugar{padding-right:84px}
   .solo-movil{display:block}
-  .capa.camino .velo.abajo{background:linear-gradient(to top,rgba(6,32,42,.85) 0%,rgba(6,32,42,.45) 45%,rgba(6,32,42,.1) 70%)}
+  .capa.camino .velo.abajo{display:block;inset:auto 0 auto 0;height:44px;background:linear-gradient(to bottom,rgba(6,32,42,0),var(--noche))}
   #altimetro .lectura{display:none}
   .pega{padding-right:var(--margen)}
   #garantia.tramo,#quien.tramo{height:auto}
@@ -424,7 +434,7 @@ footer nav a{text-decoration:none;border-bottom:1px solid currentColor;align-sel
   <figure class="capa camino" data-tramo="camino" data-entra="ventana-fija" data-ha="6 días" data-que="El Camino del Embajador">
     <div class="fondo"></div>
     <div class="marco">
-      <video muted playsinline loop preload="none" poster="assets/inicio/img/camino-portada.jpg" data-src="assets/inicio/video/camino-ancho.mp4" data-src-movil="assets/inicio/video/camino-alto.mp4"
+      <video muted playsinline loop preload="none" poster="assets/inicio/img/camino-vertical.jpg" data-src="assets/inicio/video/camino-vertical.mp4"
         data-hora="" data-dia="" data-coord="" data-lugar="Valle del Río Müller. Planos del rodaje en el valle, editado en septiembre de 2024"></video>
     </div>
     <div class="velo abajo"></div><div class="velo arriba solo-movil"></div>
@@ -674,6 +684,10 @@ const HA_RED = [['17.000 ha', 'la visión 2040'], ['5.000 ha', 'la meta 2030'], 
 const opacos = ['vuelo3d', 'entrar'].map(id => document.getElementById(id));
 const pie = document.querySelector('footer');
 const largos = [...document.querySelectorAll('.tramo .pega > *:not(.hueco)')];
+// lo que puede pasar por debajo de la barra (el número de cada parque no: está hecho para quedarse justo debajo)
+const tapables = [...document.querySelectorAll('.tramo .pega > *:not(.hueco):not(.num):not(.oculto), #vuelo3d .cabeza > *, ' +
+  '#vuelo3d .credito, #entrar .cabeza > *, #entrar .formas li, #entrar .render, #entrar .enlaces, footer > *')]
+  .filter(el => el.textContent.trim());   // fuera los huecos vacíos de la rejilla, que van de arriba abajo
 
 let vh = innerHeight, vw = innerWidth, docH = 1, pasoRed = 0, lecturaFija = null, ultimoHud = '';
 function medir() {
@@ -779,21 +793,37 @@ function pintar() {
   const sobre = el => { const r = el.getBoundingClientRect(); return r.top < mitad && r.bottom > mitad; };
   const claro = sobre(opacos[1]) || pie.getBoundingClientRect().top < vh * .6;
   document.body.classList.toggle('claro', claro);
+  // la barra toma el color de lo que tiene justo debajo, no de lo que hay a media pantalla
+  const bajoBarra = el => { const r = el.getBoundingClientRect(); return r.top < 58 && r.bottom > 0; };
+  document.body.classList.toggle('bajo-claro', bajoBarra(opacos[1]) || bajoBarra(pie));
+  document.body.classList.toggle('tapa-barra', tapables.some(el => { const r = el.getBoundingClientRect(); return r.height && r.top < 60 && r.bottom > 6; }));
   // el texto que sube no se pisa con el pie de foto: mientras pasa por abajo, el pie se aparta
   let tapaPie = false;
   const zona = vw < 760 ? 104 : 96;
   largos.forEach(el => { const r = el.getBoundingClientRect(); if (r.height && r.top < vh - 14 && r.bottom > vh - zona) tapaPie = true; });
-  document.body.classList.toggle('sin-hud', sobre(opacos[0]) || claro || tapaPie);
+  // y cuando una sección de fondo lleno (el vuelo 3D, cómo se entra, el pie) llega a su altura, el pie de foto se va:
+  // ya no hay foto debajo, y sobre el papel se cruzaba con el texto
+  const bajoHud = el => { const r = el.getBoundingClientRect(); return r.top < vh - 16 && r.bottom > vh - 80; };
+  document.body.classList.toggle('sin-hud', sobre(opacos[0]) || claro || tapaPie || opacos.some(bajoHud) || bajoHud(pie));
 }
 
-// el Camino: una ventana vertical fija con el video de la portada de la web de reservas
+// el Camino: una ventana vertical fija con el video de la portada de la web de reservas, reencuadrado plano a plano
+// en vertical (encuadre_camino.py). En escritorio el video toma la medida de la ventana: se ve el cuadro entero, con su
+// borde de abajo en el de la ventana, que es donde está la gente (Felipe, 9-dic: «estaba truncado abajo»).
 let videoCamino = 0;
-const hueco = document.querySelector('#camino .hueco');
+const hueco = document.querySelector('#camino .hueco'), derCamino = document.querySelector('#camino .der');
+const veloCamino = document.querySelector('.capa.camino .velo.abajo');
 function camino(c, e, t) {
   const movil = vw < 760;
   if (movil) {
     const top = lerp(vh, 0, suave(e));
     c.marco.style.clipPath = `inset(${top.toFixed(1)}px 0 0 0)`;
+    // en el teléfono el video acaba donde empieza el texto, apoyado en su borde de abajo: la gente queda a la vista
+    const fin = clamp(derCamino.getBoundingClientRect().top - 14, vh * .55, vh);
+    c.medios.forEach(m => {
+      m.style.left = '0px'; m.style.top = '0px'; m.style.width = vw + 'px'; m.style.height = fin.toFixed(1) + 'px';
+    });
+    veloCamino.style.top = (fin - 44).toFixed(1) + 'px';
   } else {
     const H = Math.min(vh * .78, vw * .25 * 16 / 9), W = H * 9 / 16;
     const crece = quieto ? 1 : lerp(.92, 1.04, clamp(t, 0, 1));
@@ -801,6 +831,10 @@ function camino(c, e, t) {
     const top = lerp(vh + 30, vh / 2 - H * crece / 2, suave(e));
     const x0 = cx - W * crece / 2, x1 = vw - (cx + W * crece / 2);
     c.marco.style.clipPath = `inset(${top.toFixed(1)}px ${x1.toFixed(1)}px ${(vh - top - H * crece).toFixed(1)}px ${x0.toFixed(1)}px)`;
+    c.medios.forEach(m => {
+      m.style.left = x0.toFixed(1) + 'px'; m.style.top = top.toFixed(1) + 'px';
+      m.style.width = (W * crece).toFixed(1) + 'px'; m.style.height = (H * crece).toFixed(1) + 'px';
+    });
   }
   const n = c.medios.length, i = Math.min(n - 1, Math.floor(clamp(t, 0, .999) * n));
   if (i !== videoCamino || !c.medios[i].classList.contains('va')) {

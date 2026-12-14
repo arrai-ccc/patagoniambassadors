@@ -9,11 +9,16 @@
 <link rel="alternate" hreflang="es" href="https://patagoniambassadors.com/">
 <link rel="alternate" hreflang="en" href="https://patagoniambassadors.com/en/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Parques la Patagonia">
 <meta property="og:url" content="https://patagoniambassadors.com/en/">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Parques la Patagonia · Become the ambassador of a territory protected forever">
 <meta property="og:description" content="Plots within a network of private conservation parks in Aysén, Chilean Patagonia, on Lake General Carrera, protected by a Real Right of Conservation.">
-<meta property="og:image" content="https://patagoniambassadors.com/assets/inicio/img/vuelo-08.jpg">
+<meta property="og:image" content="https://patagoniambassadors.com/assets/compartir/portada-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Become the ambassador of a territory protected forever. Lake General Carrera from the air, in Aysén.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -284,7 +289,12 @@ footer nav a{text-decoration:none;border-bottom:1px solid currentColor;align-sel
 /* ───────── teléfono ───────── */
 @media (max-width:760px){
   body{font-size:16px}
-  .barra nav a:not(.fuerte){display:none}
+  /* el idioma se queda en el teléfono (Felipe, 14-dic: «no veo el botón»), como EN o ES; para que quepa, la marca va en dos líneas */
+  .barra nav a:not(.fuerte):not([hreflang]){display:none}
+  .barra nav{gap:20px}
+  .barra nav a[hreflang]{font-size:0;opacity:1}
+  .barra nav a[hreflang]::after{content:attr(hreflang);font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .marca span{display:block;margin-left:0;margin-top:2px}
   #hud{bottom:16px;right:var(--margen);max-width:none}
   #hud .hora{font-size:24px}
   #hud .sup{display:inline}

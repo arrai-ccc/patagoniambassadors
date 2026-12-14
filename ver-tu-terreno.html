@@ -43,8 +43,8 @@
  // built-in handlers OFF — we drive a custom orbit-around-the-lot control (drag=rotate+tilt, wheel=zoom)
  const map=new maplibregl.Map({container:'map',maxPitch:85,fadeDuration:0,
   dragPan:false,dragRotate:false,scrollZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoomRotate:false,touchPitch:false,
-  style:{version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Esri'},
-    dem:{type:'raster-dem',tiles:['https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14}},
+  style:{version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Powered by <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> · Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community'},
+    dem:{type:'raster-dem',tiles:['https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14,attribution:'Terrain Tiles (AWS Open Data): SRTM and GMTED2010 courtesy of the U.S. Geological Survey, ETOPO1 from NOAA'}},
    layers:[{id:'sat',type:'raster',source:'sat'}]},
   center:[LOTS[0].lon,LOTS[0].lat],zoom:10.7,pitch:38,bearing:0});
  function L(){return [LOTS[curLot].lon,LOTS[curLot].lat];}
